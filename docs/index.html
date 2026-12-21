@@ -74,7 +74,7 @@
 <li><a href="#the-solution">The solution</a></li>
 <li><a href="#formal-verification">Formal verification</a></li>
 <li><a href="#is-the-solution-unique">Is the solution unique?</a></li>
-<li><a href="#addendum">Addendum</a></li>
+<li><a href="#addendum-a-security-incident">Addendum - a security incident</a></li>
 <li><a href="#code-and-data">Code and data</a></li></ol>
             <a class="return" href="#solution"><svg class="icon"><use href="#cube"/></svg>Back to puzzle</a>
           </nav>
@@ -89,6 +89,7 @@
 <p>The Gold challenge involves all 160 pieces across all ten faces. The white lines are ignored. Each piece carries a separate set of one, two or three gold lines. Where pieces meet, the lines must match up. All 365 line segments must join up to form a single closed loop. If you were to trace the loop with your finger, you would pass through a piece with three gold lines on it three times.</p>
 </div>
 <section class="chapter" id="eternity-and-eternity-ii"><h2>Eternity and Eternity II</h2>
+<p>It was my interest in another unsolved puzzle, Eternity II, that led me to Diamond Dilemma.</p>
 <p>In 1999, ten years after the release of Diamond Dilemma, Christopher Monckton offered £1 million for a solution to his tiling puzzle, Eternity. The task was to tile a dodecagon with 209 irregularly shaped pieces. Two Cambridge mathematicians solved it within a year and shared the prize.</p>
 <p>They then helped Monckton design Eternity II, released in 2007. Like Diamond Dilemma, it was an edge-matching puzzle. It had 256 square pieces. This time the US$2 million prize went unclaimed. As of 2026, the best published attempts still leave ten of the 480 pairs of adjoining edges unmatched.</p>
 </section>
@@ -97,7 +98,7 @@
 <p>In practice there is no need to examine anything like this number of arrangements. If the first piece we try cannot be made to fit, we can immediately eliminate every arrangement in which it occupies that position. The question was whether I could find enough shortcuts of this sort to solve the puzzle in a reasonable time.</p>
 </section>
 <section class="chapter" id="the-start"><h2>The start</h2>
-<p>I first heard of the puzzle in early 2025. Reading about Eternity II led me to <a href="https://www.jaapsch.net/puzzles/">Jaap Scherphuis’s website</a>, where I eventually came across an account of his attempts to solve Diamond Dilemma.</p>
+<p>I first heard of the puzzle in early 2025, when I came across an account of <a href="https://www.jaapsch.net/puzzles/">Jaap Scherphuis’s</a> attempts to solve Diamond Dilemma.</p>
 <p>Working out how to represent a 3D puzzle in code is the sort of challenge I enjoy. I set about writing a program in C to solve it. Soon I could solve the Silver, Red and Blue challenges in a few milliseconds. Gold took me nearly two years to solve.</p>
 <p>At the time I was using o1 and GPT-4.5 in ChatGPT. Both helped me fix a few bugs and speed up the program, but neither was much help in working out how to tackle Gold. By June 2025 I was also making extensive use of OpenAI’s Codex.</p>
 <p>I continued to work away at Gold, looking for mathematical shortcuts and ways of spotting contradictions. I wondered whether there might be some weakness in the design of the puzzle that I could exploit.</p>
@@ -106,7 +107,7 @@
 <section class="chapter" id="the-search"><h2>The search</h2>
 <p>One difficulty with improving a program that might take years to run is deciding whether you have made an improvement. The number of pieces placed can be mistaken as a good measure. In fact, stronger pruning means we should expect fewer exceptionally deep positions, since many previously impressive partial arrangements can now be disproved much earlier. To demonstrate this, I once got 97 pieces to fit together, but there was no way of fitting the remaining 63. The largest partial arrangement recorded by my improved solver had just 73 pieces.</p>
 <p>What I really wanted to know was how many it would have to examine altogether. There are 160! × 3¹⁶⁰ ≈ 10³⁶¹ possible arrangements of the tiles. Even the most powerful computers would take longer than the age of the universe to naively test all configurations.</p>
-<p>There are two ways to improve on this. We could examine partial arrangements more quickly, or we could find ways of eliminating more of them. There was always a trade-off between the two. Eventually I was able to complete the exhaustive search, examining a further 1.5 billion positions in 5 hours. Every possible arrangement had either been examined or ruled out through mathematical contradiction with nothing left to search.</p>
+<p>There are two ways to improve on this. We could examine partial arrangements more quickly, or we could find ways of eliminating more of them. There was always a trade-off between the two. Allowing for rotational symmetry, there were just 48 distinct ways of placing the first piece. I had already exhausted 12 of these. The remaining 36 took 5 hours, examining a further 1.5 billion positions. Every possible arrangement had either been examined or ruled out through mathematical contradiction with nothing left to search.</p>
 </section>
 <section class="chapter" id="the-math"><h2>The math</h2>
 <p>Aggressive reduction of the search tree is the only practical method to approach a solution to a problem like this. Finding weaknesses in the design of the puzzle would be the name of the game.</p>
@@ -179,12 +180,12 @@
 <section class="chapter" id="is-the-solution-unique"><h2>Is the solution unique?</h2>
 <p>I ran another exhaustive search allowing any number of loops. It took 24 GPUs just under ten hours to examine 125 billion positions. Allowing for rotations of the diamond, the only arrangement the search found was the one shown above. The correction to piece 52 didn’t change where the gold lines met the edges, so the result applies to both drawings. I haven’t formally proved uniqueness.</p>
 </section>
-<section class="chapter" id="addendum"><h2>Addendum</h2>
+<section class="chapter" id="addendum-a-security-incident"><h2>Addendum - a security incident</h2>
 <p>Although it&#x27;s a tangent to this story, this final note captures the late 2026 atmosphere of advanced AI intersecting the world of security.</p>
 <p>My agent discovered evidence of a security incident in popular cloud infrastructure. In a verification phase, I rented three &quot;Secure Cloud&quot; compute machines from vast.ai as an independent check. I&#x27;d set a workload to run from 10pm to 7am. When I checked results, my agent reported that it had found evidence of external infiltration into my supposedly secure docker session. A third party had gained unauthorised access to two of my three cloud instances and launched disguised crypto miners on their GPUs.</p>
-<p>By December 18th, 2026 vast.ai had emailed out comms of an &quot;investigation into an AI-powered attack affecting a small subset of machines on our platform&quot;, saying that &quot;Information potentially accessible from inside these instances could include credentials, environment variables, configuration files, startup scripts, mounted storage, application data, and instance access tokens.&quot; I found vast.ai staff professional and rapid in my communications with them. They did not share details of the vulnerability that permitted this access.</p>
+<p>By December 18th, 2026 vast.ai had emailed out comms of an &quot;investigation into an AI-powered attack&quot;, saying that &quot;Information potentially accessible from inside these instances could include credentials, environment variables, configuration files, startup scripts, mounted storage, application data, and instance access tokens.&quot; I found vast.ai staff professional and rapid in my communications with them. They did not share details of the vulnerability that permitted this access.</p>
 <p>This demonstrates the profound arms race of AI usage in the world of security. I was amazed that my OpenAI agent had spotted the problem and alerted me without being asked to look for a security incident. And saddened by the fact that AI is being used to foster the attacks in the first place.</p>
-<p>For anyone undertaking similar work, please ensure you treat cloud compute, even when tagged as very secure, as potentially vulnerable.</p>
+<p>Please ensure you treat cloud compute, even when tagged as very secure, as potentially vulnerable.</p>
 <p>I can be contacted at cashew.neo9w at icloud dot com</p>
 </section>
 <section class="chapter" id="code-and-data"><h2>Code and data</h2>

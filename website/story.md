@@ -14,6 +14,8 @@ The Gold challenge involves all 160 pieces across all ten faces. The white lines
 
 ## Eternity and Eternity II
 
+It was my interest in another unsolved puzzle, Eternity II, that led me to Diamond Dilemma.
+
 In 1999, ten years after the release of Diamond Dilemma, Christopher Monckton offered £1 million for a solution to his tiling puzzle, Eternity. The task was to tile a dodecagon with 209 irregularly shaped pieces. Two Cambridge mathematicians solved it within a year and shared the prize.
 
 They then helped Monckton design Eternity II, released in 2007. Like Diamond Dilemma, it was an edge-matching puzzle. It had 256 square pieces. This time the US$2 million prize went unclaimed. As of 2026, the best published attempts still leave ten of the 480 pairs of adjoining edges unmatched.
@@ -26,7 +28,7 @@ In practice there is no need to examine anything like this number of arrangement
 
 ## The start
 
-I first heard of the puzzle in early 2025. Reading about Eternity II led me to [Jaap Scherphuis’s website](https://www.jaapsch.net/puzzles/), where I eventually came across an account of his attempts to solve Diamond Dilemma.
+I first heard of the puzzle in early 2025, when I came across an account of [Jaap Scherphuis’s](https://www.jaapsch.net/puzzles/) attempts to solve Diamond Dilemma.
 
 Working out how to represent a 3D puzzle in code is the sort of challenge I enjoy. I set about writing a program in C to solve it. Soon I could solve the Silver, Red and Blue challenges in a few milliseconds. Gold took me nearly two years to solve.
 
@@ -42,7 +44,7 @@ One difficulty with improving a program that might take years to run is deciding
 
 What I really wanted to know was how many it would have to examine altogether. There are 160! × 3¹⁶⁰ ≈ 10³⁶¹ possible arrangements of the tiles. Even the most powerful computers would take longer than the age of the universe to naively test all configurations.
 
-There are two ways to improve on this. We could examine partial arrangements more quickly, or we could find ways of eliminating more of them. There was always a trade-off between the two. Eventually I was able to complete the exhaustive search, examining a further 1.5 billion positions in 5 hours. Every possible arrangement had either been examined or ruled out through mathematical contradiction with nothing left to search.
+There are two ways to improve on this. We could examine partial arrangements more quickly, or we could find ways of eliminating more of them. There was always a trade-off between the two. Allowing for rotational symmetry, there were just 48 distinct ways of placing the first piece. I had already exhausted 12 of these. The remaining 36 took 5 hours, examining a further 1.5 billion positions. Every possible arrangement had either been examined or ruled out through mathematical contradiction with nothing left to search.
 
 ## The math
 
@@ -125,17 +127,17 @@ Following Jaap’s correction, I formally proved in Lean 4 that the arrangement 
 
 I ran another exhaustive search allowing any number of loops. It took 24 GPUs just under ten hours to examine 125 billion positions. Allowing for rotations of the diamond, the only arrangement the search found was the one shown above. The correction to piece 52 didn’t change where the gold lines met the edges, so the result applies to both drawings. I haven’t formally proved uniqueness.
 
-## Addendum
+## Addendum - a security incident
 
 Although it's a tangent to this story, this final note captures the late 2026 atmosphere of advanced AI intersecting the world of security.
 
 My agent discovered evidence of a security incident in popular cloud infrastructure. In a verification phase, I rented three "Secure Cloud" compute machines from vast.ai as an independent check. I'd set a workload to run from 10pm to 7am. When I checked results, my agent reported that it had found evidence of external infiltration into my supposedly secure docker session. A third party had gained unauthorised access to two of my three cloud instances and launched disguised crypto miners on their GPUs.
 
-By December 18th, 2026 vast.ai had emailed out comms of an "investigation into an AI-powered attack affecting a small subset of machines on our platform", saying that "Information potentially accessible from inside these instances could include credentials, environment variables, configuration files, startup scripts, mounted storage, application data, and instance access tokens." I found vast.ai staff professional and rapid in my communications with them. They did not share details of the vulnerability that permitted this access.
+By December 18th, 2026 vast.ai had emailed out comms of an "investigation into an AI-powered attack", saying that "Information potentially accessible from inside these instances could include credentials, environment variables, configuration files, startup scripts, mounted storage, application data, and instance access tokens." I found vast.ai staff professional and rapid in my communications with them. They did not share details of the vulnerability that permitted this access.
 
 This demonstrates the profound arms race of AI usage in the world of security. I was amazed that my OpenAI agent had spotted the problem and alerted me without being asked to look for a security incident. And saddened by the fact that AI is being used to foster the attacks in the first place.
 
-For anyone undertaking similar work, please ensure you treat cloud compute, even when tagged as very secure, as potentially vulnerable.
+Please ensure you treat cloud compute, even when tagged as very secure, as potentially vulnerable.
 
 I can be contacted at cashew.neo9w at icloud dot com
 
