@@ -87,6 +87,10 @@ Their ability in 2026 to investigate a mathematical conjecture, implement it, ex
 
 ## The solution
 
+I'd devised a 160-piece puzzle of my own, called Black, to test my solver on a puzzle I knew had a solution.
+
+On December 12th, 2026, I successfully solved Black. I was now confident that my next exhaustive search would find a solution to Gold. I'd even registered diamonddilemma.com.
+
 On December 13th, 2026 my first exhaustive search concluded that the puzzle was impossible.
 
 I suspected a bug in my program, so I started stripping back some of the deductions and tests.
