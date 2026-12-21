@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="212" viewBox="0 0 228 212" text-anchor="middle" font-family="Arial, sans-serif">
+<title>Piece 52, original</title>
+<desc>A10 joins C4. B9 joins C2.</desc>
+<defs>
+<linearGradient id="blue" x2=".4" y2="1"><stop stop-color="#295786"/><stop offset="1" stop-color="#173b68"/></linearGradient>
+<linearGradient id="silver" x2=".6" y2="1"><stop stop-color="#d8d8d1"/><stop offset="1" stop-color="#b4b8b6"/></linearGradient>
+<linearGradient id="red" x2=".5" y2="1"><stop stop-color="#ca3c42"/><stop offset="1" stop-color="#9c1e2d"/></linearGradient>
+</defs>
+<g transform="translate(4 10) scale(2.2)"><polygon points="0 0 100 0 50 86.603" fill="url(#red)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="0 0 100 0 50 86.603" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<g fill="none" stroke-linecap="round" opacity="0.86"><path stroke="#422807" stroke-width="4.35" d="M56.818 74.793 C36.034 62.793 32 47 32 31 C32 19 31.818 14 31.818 0"/><path stroke="#ffc266" stroke-width="3" d="M56.818 74.793 C36.034 62.793 32 47 32 31 C32 19 31.818 14 31.818 0"/></g>
+<g fill="none" stroke-linecap="round" opacity="1"><path stroke="#422807" stroke-width="5.50" d="M11.364 19.682 C20.89 14.182 13.636 10 13.636 0"/><path stroke="#ffdf77" stroke-width="4.15" d="M11.364 19.682 C20.89 14.182 13.636 10 13.636 0"/></g>
+<text x="52" y="32.568" font-size="11" fill="#fffdf6" font-weight="600">52</text>
+<circle cx="56.818" cy="74.793" r="2.85" fill="#fff8dd" stroke="#523d20" stroke-width=".88"/>
+<circle cx="31.818" cy="0.000" r="2.85" fill="#fff8dd" stroke="#523d20" stroke-width=".88"/>
+<circle cx="11.364" cy="19.682" r="2.85" fill="#fff8dd" stroke="#523d20" stroke-width=".88"/>
+<circle cx="13.636" cy="0.000" r="2.85" fill="#fff8dd" stroke="#523d20" stroke-width=".88"/></g>
+</svg>

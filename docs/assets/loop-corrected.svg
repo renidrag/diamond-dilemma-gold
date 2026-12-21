@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="528" viewBox="0 0 420 528" text-anchor="middle" font-family="Arial, sans-serif">
+<title>The joined line continues to the rest of the diamond.</title>
+<desc>The bright gold loop has 14 segments on nine pieces. Only the connections inside piece 52 change. The four ends stay in place and all 365 segments form a single loop.</desc>
+<defs>
+<linearGradient id="blue" x2=".4" y2="1"><stop stop-color="#295786"/><stop offset="1" stop-color="#173b68"/></linearGradient>
+<linearGradient id="silver" x2=".6" y2="1"><stop stop-color="#d8d8d1"/><stop offset="1" stop-color="#b4b8b6"/></linearGradient>
+<linearGradient id="red" x2=".5" y2="1"><stop stop-color="#ca3c42"/><stop offset="1" stop-color="#9c1e2d"/></linearGradient>
+</defs>
+<g transform="translate(210 179) scale(1.96)"><polygon points="50 86.603 100 173.205 0 173.205" fill="url(#blue)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="-50 86.603 50 86.603 0 173.205" fill="url(#blue)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="-50 86.603 0 173.205 -100 173.205" fill="url(#blue)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="0 0 50 86.603 -50 86.603" fill="url(#red)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="0 0 100 0 50 86.603" fill="url(#red)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="50 -86.603 100 0 0 0" fill="url(#red)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="0 0 -50 86.603 -100 0" fill="url(#silver)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="50 -86.603 0 0 -50 -86.603" fill="url(#red)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="-50 -86.603 0 0 -100 0" fill="url(#blue)" stroke="#252739" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="50 86.603 100 173.205 0 173.205" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<polygon points="-50 86.603 50 86.603 0 173.205" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<polygon points="-50 86.603 0 173.205 -100 173.205" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<polygon points="0 0 50 86.603 -50 86.603" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<polygon points="0 0 100 0 50 86.603" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<polygon points="50 -86.603 100 0 0 0" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<polygon points="0 0 -50 86.603 -100 0" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<polygon points="50 -86.603 0 0 -50 -86.603" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<polygon points="-50 -86.603 0 0 -100 0" fill="none" stroke="#fffce7" stroke-width=".52" opacity=".7"/>
+<g fill="none" stroke-linecap="round" opacity="0.6"><path stroke="#422807" stroke-width="3.70" d="M79.545 137.777 C74.349 140.777 78.895 148.65 84.091 145.65 M-4.545 173.205 C-4.545 164.205 -27 161 -40 161 C-51 161 -68.182 150.205 -68.182 173.205 M56.818 -74.793 C41.23 -65.793 38.641 -24.928 20.455 -35.428 M-34.091 -59.047 C-48.813 -50.547 -56.598 -43.174 -70.455 -51.174 M-34.091 -59.047 C-21.967 -66.047 -27.273 -72.603 -27.273 -86.603 M45.455 -86.603 C45.455 -77.603 6.598 -43.428 20.455 -35.428"/><path stroke="#ffc266" stroke-width="2.35" d="M79.545 137.777 C74.349 140.777 78.895 148.65 84.091 145.65 M-4.545 173.205 C-4.545 164.205 -27 161 -40 161 C-51 161 -68.182 150.205 -68.182 173.205 M56.818 -74.793 C41.23 -65.793 38.641 -24.928 20.455 -35.428 M-34.091 -59.047 C-48.813 -50.547 -56.598 -43.174 -70.455 -51.174 M-34.091 -59.047 C-21.967 -66.047 -27.273 -72.603 -27.273 -86.603 M45.455 -86.603 C45.455 -77.603 6.598 -43.428 20.455 -35.428"/></g>
+<g fill="none" stroke-linecap="round" opacity="1"><path stroke="#422807" stroke-width="5.50" d="M43.182 98.412 C48.378 101.412 52.664 93.389 47.727 90.539 M-11.364 153.523 C6.823 143.023 28.459 89.912 43.182 98.412 M-38.636 106.285 C-23.914 97.785 18.182 104.603 18.182 86.603 M45.455 86.603 C45.455 90.503 44.35 88.589 47.727 90.539 M-38.636 106.285 C-54.225 115.285 -26.086 162.023 -11.364 153.523 M56.818 74.793 C36.034 62.793 31 42 31 33 C31 26 26.952 10.682 11.364 19.682 M13.636 0 C13.636 15 31.818 15 31.818 0 M-47.727 82.666 C-39.933 87.166 -24 72 -8 72 C6 72 18.182 68.603 18.182 86.603 M-6.818 11.809 C6.172 19.309 -6.598 43.428 -20.455 35.428 M11.364 19.682 C4.002 23.932 16 32 16 43 C16 64 45.455 78.103 45.455 86.603 M88.636 -19.682 C77.378 -13.182 72 -14 57 -14 C44 -14 31.818 -17 31.818 0 M13.636 0 C13.636 -8 6.603 -1.436 2.273 -3.936 M-50 0 C-50 21 -18.077 5.309 -6.818 11.809 M-47.727 82.666 C-54.655 78.666 -41 64 -37 52 C-34 43 -31.713 28.928 -20.455 35.428 M-15.909 -27.555 C-35.828 -16.055 -50 -16 -50 0 M-15.909 -27.555 C-1.187 -36.055 -3.789 -7.436 2.273 -3.936"/><path stroke="#ffdf77" stroke-width="4.15" d="M43.182 98.412 C48.378 101.412 52.664 93.389 47.727 90.539 M-11.364 153.523 C6.823 143.023 28.459 89.912 43.182 98.412 M-38.636 106.285 C-23.914 97.785 18.182 104.603 18.182 86.603 M45.455 86.603 C45.455 90.503 44.35 88.589 47.727 90.539 M-38.636 106.285 C-54.225 115.285 -26.086 162.023 -11.364 153.523 M56.818 74.793 C36.034 62.793 31 42 31 33 C31 26 26.952 10.682 11.364 19.682 M13.636 0 C13.636 15 31.818 15 31.818 0 M-47.727 82.666 C-39.933 87.166 -24 72 -8 72 C6 72 18.182 68.603 18.182 86.603 M-6.818 11.809 C6.172 19.309 -6.598 43.428 -20.455 35.428 M11.364 19.682 C4.002 23.932 16 32 16 43 C16 64 45.455 78.103 45.455 86.603 M88.636 -19.682 C77.378 -13.182 72 -14 57 -14 C44 -14 31.818 -17 31.818 0 M13.636 0 C13.636 -8 6.603 -1.436 2.273 -3.936 M-50 0 C-50 21 -18.077 5.309 -6.818 11.809 M-47.727 82.666 C-54.655 78.666 -41 64 -37 52 C-34 43 -31.713 28.928 -20.455 35.428 M-15.909 -27.555 C-35.828 -16.055 -50 -16 -50 0 M-15.909 -27.555 C-1.187 -36.055 -3.789 -7.436 2.273 -3.936"/></g>
+<text x="50" y="148.038" font-size="11" fill="#fffdf6" font-weight="600">141</text>
+<text x="0" y="119.17" font-size="11" fill="#fffdf6" font-weight="600">143</text>
+<text x="-53" y="150.038" font-size="11" fill="#fffdf6" font-weight="600">118</text>
+<text x="-1" y="58.435" font-size="11" fill="#fffdf6" font-weight="600">35</text>
+<text x="52" y="32.568" font-size="11" fill="#fffdf6" font-weight="600">52</text>
+<text x="50" y="-25.168" font-size="11" fill="#fffdf6" font-weight="600">57</text>
+<text x="-51" y="33.568" font-size="11" fill="#182938" font-weight="600">16</text>
+<text x="0" y="-54.035" font-size="11" fill="#fffdf6" font-weight="600">43</text>
+<text x="-50" y="-25.168" font-size="11" fill="#fffdf6" font-weight="600">138</text>
+<path stroke="#92601c" fill="#92601c" stroke-width="1.6" stroke-linejoin="round" d="M56.818 74.793 L68.077 81.293 M58.117 75.543 L64.197 75.012 L60.697 81.074 Z"/>
+<path stroke="#92601c" fill="#92601c" stroke-width="1.6" stroke-linejoin="round" d="M88.636 -19.682 L99.895 -26.182 M99.895 -26.182 L93.815 -26.713 L97.315 -20.651 Z"/></g>
+</svg>

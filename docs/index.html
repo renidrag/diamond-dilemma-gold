@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>Diamond Dilemma</title>
+  <meta name="description" content="Solving a 37 year old puzzle. All 365 line segments must join up to form a single closed loop.">
+  <link rel="icon" href="assets/diamond.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="viewer/viewer.css">
+  <script defer src="viewer/data.js"></script>
+  <script defer src="viewer/model.js"></script>
+  <script defer src="viewer/fold.js"></script>
+  <script defer src="viewer/surface.js"></script>
+  <script defer src="viewer/controls.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.8 9 5.1v10.2l-9 5.1-9-5.1V6.9ZM3.3 7l8.7 5 8.7-5M12 12v10"/></symbol>
+    <symbol id="net" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15M16 6v15"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="M3.4 8.6C5.2 7 8.4 6 12 6c5.5 0 10 2.6 10 6s-4.5 6-10 6-10-2.6-10-6M3 4.5v4.7h5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9.5A8.8 8.8 0 1 1 4 16"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6"/></symbol>
+  </svg>
+  <a class="skip" href="#story">Skip to the story</a>
+  <main>
+    <section class="hero wrap" id="solution" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Diamond <br>Dilemma</h1>
+        <p class="lead" id="story-title">Solving a 37 year old puzzle</p>
+        <div class="actions">
+          <a href="#story">Read the story <svg class="icon"><use href="#down"/></svg></a>
+          <a href="#code-and-data">Code and data</a>
+        </div>
+      </div>
+      <section class="viewer" id="viewer" aria-label="Interactive Gold solution">
+        <div class="stage">
+          <canvas id="surface" tabindex="0" aria-label="Diamond Dilemma Gold solution in three dimensions"
+              aria-describedby="instructions">Diamond Dilemma Gold solution</canvas>
+          <div id="instructions" class="sr-only">Drag or use the arrow keys to rotate. In the unfolded view, zoom in and drag to pan. Select a piece to see its number. Use plus or minus to zoom and Home to reset.</div>
+          <a id="fallback" href="assets/solution.png"><img alt="View the solution diagram" src="assets/solution.png"></a>
+        </div>
+        <div class="readout">
+          <div id="hint"><svg class="icon"><use href="#drag"/></svg><span>Drag to rotate</span></div>
+          <div id="selection" hidden><span id="piece" role="status"></span><button id="dismiss" aria-label="Deselect piece"><svg class="icon"><use href="#close"/></svg></button></div>
+        </div>
+        <div class="tools" aria-label="View controls" role="group">
+          <button id="fold-view" aria-controls="surface"><svg class="icon"><use href="#net"/></svg><span>Unfold</span></button>
+          <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg class="icon"><use href="#minus"/></svg></button>
+          <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon"><use href="#plus"/></svg></button>
+          <button id="reset-view" aria-label="Reset view" title="Reset view"><svg class="icon"><use href="#reset"/></svg></button>
+          <button id="expand-view" aria-label="Expand viewer" title="Expand viewer"><svg class="icon"><use href="#expand"/></svg></button>
+        </div>
+      </section>
+    </section>
+    <article class="story" id="story" aria-labelledby="story-title">
+      <div class="story-layout wrap">
+        <aside>
+          <nav aria-label="Story contents">
+            <ol><li><a href="#eternity-and-eternity-ii">Eternity and Eternity II</a></li>
+<li><a href="#difficulty">Difficulty</a></li>
+<li><a href="#the-start">The start</a></li>
+<li><a href="#the-search">The search</a></li>
+<li><a href="#the-math">The math</a></li>
+<li><a href="#working-with-ai">Working with AI</a></li>
+<li><a href="#the-solution">The solution</a></li>
+<li><a href="#formal-verification">Formal verification</a></li>
+<li><a href="#is-the-solution-unique">Is the solution unique?</a></li>
+<li><a href="#addendum">Addendum</a></li>
+<li><a href="#code-and-data">Code and data</a></li></ol>
+            <a class="return" href="#solution"><svg class="icon"><use href="#cube"/></svg>Back to puzzle</a>
+          </nav>
+        </aside>
+        <div class="reading">
+          <div class="chapter" id="diamond-dilemma">
+<p><a href="https://www.jaapsch.net/puzzles/diamdil.htm">Diamond Dilemma</a> is an edge-matching puzzle from 1989. I solved it December 14th, 2026. To my knowledge, no solution to the Gold challenge had previously been published.</p>
+<p>A prize of £250,000 was offered by publishers Price Stern Sloan Limited, to be shared amongst those who solved the Gold challenge. By the time the competition closed in 1990, some 32,000 puzzles had been sold. The prize went unclaimed.</p>
+<p>The 3D board is made of ten triangular faces. These are arranged as two five-sided pyramids joined base to base. The shape resembles a diamond. Small triangular magnetic pieces can be placed on each metal face. There are 160 pieces in all, 16 to a face.</p>
+<p>Each piece has one, two or three lines on it. Where pieces meet, the lines must match up. The goal is to arrange the pieces on the diamond so that all the lines join up to form a single closed loop. If you were to trace the loop with your finger, you would pass through a piece with three lines on it three times.</p>
+<p>The pieces are numbered from 1 to 160. The first 32 are silver, the next 48 red and the final 80 blue. Each colour has its own challenge. The Silver challenge uses two faces, the Red challenge three and the Blue challenge five. In each case the white lines on the pieces must join up to form a single closed loop.</p>
+<p>The Gold challenge involves all 160 pieces across all ten faces. The white lines are ignored. Each piece carries a separate set of one, two or three gold lines. Where pieces meet, the lines must match up. All 365 line segments must join up to form a single closed loop. If you were to trace the loop with your finger, you would pass through a piece with three gold lines on it three times.</p>
+</div>
+<section class="chapter" id="eternity-and-eternity-ii"><h2>Eternity and Eternity II</h2>
+<p>In 1999, ten years after the release of Diamond Dilemma, Christopher Monckton offered £1 million for a solution to his tiling puzzle, Eternity. The task was to tile a dodecagon with 209 irregularly shaped pieces. Two Cambridge mathematicians solved it within a year and shared the prize.</p>
+<p>They then helped Monckton design Eternity II, released in 2007. Like Diamond Dilemma, it was an edge-matching puzzle. It had 256 square pieces. This time the US$2 million prize went unclaimed. As of 2026, the best published attempts still leave ten of the 480 pairs of adjoining edges unmatched.</p>
+</section>
+<section class="chapter" id="difficulty"><h2>Difficulty</h2>
+<p>Imagine taking a completed Diamond Dilemma and removing 26 of the 160 pieces. To put them back, there are 26 choices for the first vacant position, 25 for the second, 24 for the third and so on. This gives us 26 × 25 × 24 × … × 3 × 2 × 1 possible arrangements, even before considering the three possible orientations of each piece. A computer capable of examining a billion of these arrangements a second would take nearly 13 billion years to examine them all. With 27 pieces it would take 27 times as long.</p>
+<p>In practice there is no need to examine anything like this number of arrangements. If the first piece we try cannot be made to fit, we can immediately eliminate every arrangement in which it occupies that position. The question was whether I could find enough shortcuts of this sort to solve the puzzle in a reasonable time.</p>
+</section>
+<section class="chapter" id="the-start"><h2>The start</h2>
+<p>I first heard of the puzzle in early 2025. Reading about Eternity II led me to <a href="https://www.jaapsch.net/puzzles/">Jaap Scherphuis’s website</a>, where I eventually came across an account of his attempts to solve Diamond Dilemma.</p>
+<p>Working out how to represent a 3D puzzle in code is the sort of challenge I enjoy. I set about writing a program in C to solve it. Soon I could solve the Silver, Red and Blue challenges in a few milliseconds. Gold took me nearly two years to solve.</p>
+<p>At the time I was using o1 and GPT-4.5 in ChatGPT. Both helped me fix a few bugs and speed up the program, but neither was much help in working out how to tackle Gold. By June 2025 I was also making extensive use of OpenAI’s Codex.</p>
+<p>I continued to work away at Gold, looking for mathematical shortcuts and ways of spotting contradictions. I wondered whether there might be some weakness in the design of the puzzle that I could exploit.</p>
+<p>I got into the habit of trying out each new ChatGPT model on Gold.</p>
+</section>
+<section class="chapter" id="the-search"><h2>The search</h2>
+<p>One difficulty with improving a program that might take years to run is deciding whether you have made an improvement. The number of pieces placed can be mistaken as a good measure. In fact, stronger pruning means we should expect fewer exceptionally deep positions, since many previously impressive partial arrangements can now be disproved much earlier. To demonstrate this, I once got 97 pieces to fit together, but there was no way of fitting the remaining 63. The largest partial arrangement recorded by my improved solver had just 73 pieces.</p>
+<p>What I really wanted to know was how many it would have to examine altogether. There are 160! × 3¹⁶⁰ ≈ 10³⁶¹ possible arrangements of the tiles. Even the most powerful computers would take longer than the age of the universe to naively test all configurations.</p>
+<p>There are two ways to improve on this. We could examine partial arrangements more quickly, or we could find ways of eliminating more of them. There was always a trade-off between the two. Eventually I was able to complete the exhaustive search, examining a further 1.5 billion positions in 5 hours. Every possible arrangement had either been examined or ruled out through mathematical contradiction with nothing left to search.</p>
+</section>
+<section class="chapter" id="the-math"><h2>The math</h2>
+<p>Aggressive reduction of the search tree is the only practical method to approach a solution to a problem like this. Finding weaknesses in the design of the puzzle would be the name of the game.</p>
+<ul>
+<li>Precomputation. An essential part of any search is to make efficient lookup tables to avoid making the same calculations billions of times.</li>
+<li>Find premature loops. If a closed loop forms, all continuations can be discarded with pieces left.</li>
+<li>Compulsory neighbours. Of the 480 edges, 7 pairs can only join with each other, so we can discard configurations without these pairs.</li>
+<li>Use an unusual piece to start the search. Piece 23 has just ten possible neighbours, amongst the fewest of any piece. By starting with it and taking rotational symmetry into account, the estimated search tree was reduced 50-fold.</li>
+<li>Competing demands. Different gaps in a partially completed puzzle can make competing demands on the same unplaced pieces, allowing branches of a search tree to be eliminated. Larger collective shortages make further reductions.</li>
+<li>Scaled improvement. Expanding deductions from small groups of pieces to stretches of the boundary could reduce the tree. When I added this, an estimate went from 4 trillion positions to 300 billion.</li>
+<li>Conditional deductions. Imagine a position allows four unplaced pieces. If every choice forces the same fifth piece into the same position elsewhere, we can place that fifth piece, even though we don&#x27;t know which of the four original choices is correct.</li>
+</ul>
+<p>Many more such deductions eventually brought the tree size down to the point where it could be exhaustively tested in hours. The search takes 5 hours on my PC, an AMD Ryzen Threadripper 3970X with 32 cores, and 8 hours on an M4 MacBook. CPU only, no GPU.</p>
+<p>On the path to the solution, the improved solver made just 21 branching decisions. The final decision took the board from 73 pieces to all 160 in one step. This demonstrates an unintuitive fact: a strong solver may look far weaker than one that placed, say, 155 pieces but could take millions of years to reach 160.</p>
+</section>
+<section class="chapter" id="working-with-ai"><h2>Working with AI</h2>
+<p>As mentioned, I worked with AI over the two years, and during the period models moved from being autocomplete coding assistants to being world class independent mathematical investigators. In early models, the LLM could not even grasp the topology after being shown code that represented it.</p>
+<p>Even still, today&#x27;s models can be surprisingly obstinate and lack insight in basic ways. I frequently had to course correct them. They have habits like these:</p>
+<ul>
+<li>developing their own &quot;numeric horoscope&quot; of causation, reading far too much into tiny results that are basic computations, and then going down unwarranted rabbit holes.</li>
+<li>descending into a type of &quot;bookkeeping&quot; where they spend almost all their time documenting minutiae.</li>
+<li>over-choreographing computational work that needs no LLM involvement.</li>
+<li>celebrating small improvements, apparently to please the human.</li>
+<li>not grasping the concept of incrementally creeping toward goals that may take weeks, rather than hours, of work.</li>
+<li>not adequately challenging their own work or avoiding overfitting.</li>
+</ul>
+<p>That said, today&#x27;s frontier models are amazing. I used OpenAI Codex with Chatgpt 5 and 6 for most of the work. For example, it discovered that extending mathematical deductions from small groups of pieces to entire stretches of the boundary reduced the estimated search space more than 12x.</p>
+<p>Their ability in 2026 to investigate a mathematical conjecture, implement it, experimentally challenge it and formally prove it in Lean 4 within a single working session, is truly impressive.</p>
+</section>
+<section class="chapter" id="the-solution"><h2>The solution</h2>
+<p>On December 13th, 2026 my first exhaustive search concluded that the puzzle was impossible.</p>
+<p>I suspected a bug in my program, so I started stripping back some of the deductions and tests.</p>
+<p>On December 14th, 2026, a more conservative search found the final arrangement. All 160 pieces with all 240 edges matched perfectly. The problem: a main loop covered 157 pieces. A second loop passed through 9 pieces (6 pieces were shared).</p>
+<p>My agent and I found eight ways of joining the two loops by changing how the gold lines connected within just one of those six pieces, without disturbing a single edge match. This pointed to a probable error in Jaap&#x27;s transcription.</p>
+<p>On December 15th, 2026, I emailed Jaap to see if he could check the transcription of pieces 43, 52, 57, 118, 138 and 141.</p>
+<p>On December 21st, 2026, Jaap responded &quot;I did make a mistake. In tile 52 the two gold lines are drawn incorrectly on my site, and they should connect in the other non-crossing way.&quot;</p>
+<figure id="piece-52" aria-label="Compare the two drawings of piece 52 on the same nine pieces">
+  <div class="nine-pieces" aria-live="polite" aria-atomic="true">
+    <div class="original">
+      <img src="assets/loop-original.svg" width="420" height="528" alt="The bright gold line closes on itself through pieces 141, 143, 35, 52, 57, 43, 138, 16 and 118. The fainter lines belong to the 351-segment loop.">
+      14 segments on 9 pieces
+    </div>
+    <div class="corrected">
+      <img src="assets/loop-corrected.svg" width="420" height="528" alt="The two new connections on piece 52 take the line through the former small loop and back out to the rest of the diamond. Arrows mark where it enters and leaves these nine pieces.">
+      One loop of 365 segments
+    </div>
+  </div>
+  <label>
+    <img src="assets/52-original.svg" alt="" width="228" height="212">
+    <span><input type="radio" name="piece-52" value="original" checked> Original<span class="sr-only"> drawing of piece 52. A10 joins C4 and B9 joins C2.</span></span>
+  </label>
+  <label>
+    <img src="assets/52-corrected.svg" alt="" width="228" height="212">
+    <span><input type="radio" name="piece-52" value="corrected"> Corrected<span class="sr-only"> drawing of piece 52. A10 joins B9 and C2 joins C4.</span></span>
+  </label>
+</figure>
+<p>Jaap&#x27;s correction was one of the eight possibilities we had identified. So I had solved the puzzle exactly a week earlier. I didn&#x27;t have to move a single piece.</p>
+<p>P.S. In another twist, Jaap added that &quot;today I was contacted by another person who has been actively searching for a gold solution, and they also found one&quot;. (If you are that other person, let me know and I can update this page).</p>
+</section>
+<section class="chapter" id="formal-verification"><h2>Formal verification</h2>
+<p>How could I be sure I hadn’t missed a solution?</p>
+<p>If a solution existed to the puzzle as originally drawn, there had to be a path through the search tree leading to it. Could any of my mathematical shortcuts have inadvertently eliminated that path?</p>
+<p>I wrote a separate verifier in Lean 4, a mathematical proof assistant. I proved in Lean that the 48 starting positions for piece 23 covered every possibility up to rotation and that no deduction accepted by the verifier could eliminate such a path.</p>
+<p>That still left the possibility of a bug in my C program. So I went back over the recorded search. For every alternative my program had discarded, I had to supply the verifier with a mathematical justification for doing so.</p>
+<p>Take the 21 choices I mentioned earlier. My program had worked out where to put the other 139 pieces. The verifier took none of those 139 placements for granted. Given just the 21 choices, it had to rule out every possible way of completing the puzzle with a single loop.</p>
+<p>Lean’s kernel checked the general proofs. I then ran the compiled Lean verifier over the recorded search, including the branches I’d searched earlier. It took 12 hours on my PC to check 1.7 billion decisions. Every branch was accounted for.</p>
+<p>I’d established that the puzzle as originally drawn on Jaap&#x27;s website had no single-loop solution.</p>
+<p>Following Jaap’s correction, I formally proved in Lean 4 that the arrangement I’d discovered on December 14th was indeed a solution.</p>
+</section>
+<section class="chapter" id="is-the-solution-unique"><h2>Is the solution unique?</h2>
+<p>I ran another exhaustive search allowing any number of loops. It took 24 GPUs just under ten hours to examine 125 billion positions. Allowing for rotations of the diamond, the only arrangement the search found was the one shown above. The correction to piece 52 didn’t change where the gold lines met the edges, so the result applies to both drawings. I haven’t formally proved uniqueness.</p>
+</section>
+<section class="chapter" id="addendum"><h2>Addendum</h2>
+<p>Although it&#x27;s a tangent to this story, this final note captures the late 2026 atmosphere of advanced AI intersecting the world of security.</p>
+<p>My agent discovered evidence of a security incident in popular cloud infrastructure. In a verification phase, I rented three &quot;Secure Cloud&quot; compute machines from vast.ai as an independent check. I&#x27;d set a workload to run from 10pm to 7am. When I checked results, my agent reported that it had found evidence of external infiltration into my supposedly secure docker session. A third party had gained unauthorised access to two of my three cloud instances and launched disguised crypto miners on their GPUs.</p>
+<p>By December 18th, 2026 vast.ai had emailed out comms of an &quot;investigation into an AI-powered attack affecting a small subset of machines on our platform&quot;, saying that &quot;Information potentially accessible from inside these instances could include credentials, environment variables, configuration files, startup scripts, mounted storage, application data, and instance access tokens.&quot; I found vast.ai staff professional and rapid in my communications with them. They did not share details of the vulnerability that permitted this access.</p>
+<p>This demonstrates the profound arms race of AI usage in the world of security. I was amazed that my OpenAI agent had spotted the problem and alerted me without being asked to look for a security incident. And saddened by the fact that AI is being used to foster the attacks in the first place.</p>
+<p>For anyone undertaking similar work, please ensure you treat cloud compute, even when tagged as very secure, as potentially vulnerable.</p>
+<p>I can be contacted at cashew.neo9w at icloud dot com</p>
+</section>
+<section class="chapter" id="code-and-data"><h2>Code and data</h2>
+<a class="repo" href="https://github.com/renidrag/diamond-dilemma-gold">GitHub <svg class="icon"><use href="#external"/></svg></a>
+
+</section>
+          <footer><small>Rob Gardiner</small><a href="#top">Back to top <svg class="icon"><use href="#down"/></svg></a></footer>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

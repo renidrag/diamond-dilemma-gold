@@ -1,0 +1,119 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  --paper: #fbfaf6;
+  --ink: #222b32;
+  --hairline: #d8d8cf;
+  --muted: #616867;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --display: Baskerville, "Baskerville Old Face", "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font: 16px/1.45 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-synthesis: none;
+}
+body, h1, h2, h3, p, ol { margin: 0 }
+h1, h2, h3 { font-family: var(--display); font-weight: 400 }
+button, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent }
+button { cursor: pointer; padding: 0; border: none; background: none }
+button:disabled { cursor: default }
+a { text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-color: #a2a8a8 }
+button, a { transition: color .18s, background .18s }
+[hidden] { display: none !important }
+:focus-visible { outline: 2px solid #936921; outline-offset: 4px }
+::selection { background: #f3e3bc; color: #171f28 }
+.symbols, .sr-only, .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; position: absolute; overflow: hidden }
+.skip:focus { position: absolute; background: white; padding: 1rem; z-index: 5 }
+.icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: none; pointer-events: none }
+.wrap { width: min(86vw, 1220px); margin-inline: auto }
+
+.hero {
+  display: grid; grid-template-columns: 43% 57%; align-items: center;
+  padding-block: clamp(20px, 2.5vw, 55px) clamp(35px, 4vw, 65px);
+}
+.intro { padding-bottom: 15px }
+h1 { font-size: clamp(74px, 7.6vw, 114px); line-height: .94; letter-spacing: -.049em; margin: 0 0 .28em -.035em }
+.lead { font: 400 clamp(21px, 1.72vw, 26px)/1.45 var(--serif); letter-spacing: -.012em; max-width: 16em; color: #424a4e; text-wrap: pretty }
+.actions { display: flex; gap: 32px; margin-top: clamp(26px, 2.8vw, 38px); font-size: 16px }
+.actions a, .repo, footer a, .return { display: inline-flex; align-items: center; gap: 7px }
+.actions .icon, .repo .icon, footer .icon, .return .icon { width: 16px; height: 16px }
+
+.story { border-top: 1px solid var(--hairline); background: #fffefa; padding-block: clamp(50px, 5.6vw, 90px) 42px }
+.story-layout { display: grid; grid-template-columns: 23% 1fr; gap: 5% }
+.reading { max-width: 700px; min-width: 0 }
+aside nav { position: sticky; top: 44px; margin-top: 6px; font-size: 15px }
+aside ol { list-style: none; padding: 0; margin: 0 0 24px }
+aside li a { display: block; padding: 8px 0 8px 18px; border-left: 1px solid var(--hairline); color: var(--muted); text-decoration: none }
+aside li a[aria-current] { box-shadow: inset 1px 0 var(--ink); border-color: var(--ink); color: var(--ink) }
+.return { color: var(--muted); text-decoration: none }
+.chapter + .chapter { padding-top: 3.7rem }
+.chapter h2 { line-height: 1.1; font-size: clamp(32px, 2.8vw, 42px); letter-spacing: -.03em; margin: 0 0 1.15rem }
+.chapter p, .chapter ul { font: 400 clamp(19px, 1.55vw, 22px)/1.62 var(--serif); letter-spacing: -.006em; color: #2d3439; text-wrap: pretty }
+.chapter :is(p, ul) + :is(p, ul) { margin-top: 1.14em }
+.chapter ul { margin: 0; padding-inline-start: 1.2em }
+.chapter li { padding-inline-start: .12em }
+.chapter li + li { margin-top: .62em }
+.chapter li::marker { color: var(--muted); font-size: .85em }
+/* The nine-piece detail. Both versions of 52 stay visible while comparing the paths. */
+#piece-52 {
+  display: grid; grid-template-columns: 60% 33%; column-gap: 7%; row-gap: 1.35rem;
+  align-items: center; margin: 2.3rem auto; text-align: center; font: 16px/1.4 var(--sans);
+  break-inside: avoid; scroll-margin-top: 2rem;
+}
+#piece-52 img { display: block; width: 100%; height: auto; margin: 0 0 .6rem }
+#piece-52 .nine-pieces { grid-row: span 2 }
+#piece-52 label { cursor: pointer; display: block; padding: 0; min-width: 0 }
+#piece-52 label > span { display: inline-flex; gap: .44em; align-items: center }
+#piece-52 input { margin: 0; width: 1em; height: 1em; accent-color: #88591c; cursor: pointer }
+#piece-52 .corrected { display: none }
+#piece-52:has([value="corrected"]:checked) .corrected { display: block }
+#piece-52:has([value="corrected"]:checked) .original { display: none }
+@media (max-width: 570px) {
+  #piece-52 { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: 15px; margin-block: 1.8rem }
+  #piece-52 .nine-pieces { grid-column: 1/-1; grid-row: auto; width: min(100%,360px); justify-self: center }
+  #piece-52 label { width: min(100%,165px); justify-self: center }
+}
+.repo { font-size: 17px }
+footer { border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; margin-top: 54px; padding-top: 21px; color: var(--muted); font-size: 14px }
+footer small { font: inherit }
+footer a { text-decoration: none }
+footer .icon { transform: rotate(180deg) }
+@media (hover:hover) {
+  a:hover { color: #855d1d; text-decoration-color: currentColor }
+}
+@media (max-width: 1120px) {
+  .wrap { width: 90vw }
+  .hero { grid-template-columns: 44% 56% }
+  .actions { font-size: 15px; gap: 25px }
+  .story-layout { grid-template-columns: 23% 1fr; gap: 6% }
+}
+@media (max-width: 880px) {
+  h1 { font-size: 8.7vw }
+  .lead { font-size: 19px }
+  .actions { font-size: 14px; gap: 22px }
+  .story-layout { display: block }
+  aside { display: none }
+  .reading { margin-inline: auto }
+}
+@media (max-width: 720px) {
+  .wrap { width: 89% }
+  .hero { grid-template-columns: minmax(0,1fr); padding-block: 42px 30px; gap: 16px }
+  .intro { display: contents }
+  h1, .lead, .actions { justify-self: center; text-align: center }
+  h1 { font-size: clamp(34px, 11.1vw, 74px); margin: 0; line-height: 1.05; letter-spacing: -.046em }
+  h1 br { display: none }
+  .lead { font-size: clamp(17px, 4.8vw, 22px); line-height: 1.4; max-width: 16em }
+  .actions { order: 2; margin-top: 10px; gap: 8vw; font-size: 15px }
+  .story { padding-block: 40px 28px }
+  .chapter + .chapter { padding-top: 2.6rem }
+  .chapter p, .chapter ul { font-size: 18px }
+  .chapter h2 { font-size: 32px; margin-bottom: 15px }
+  footer { margin-top: 36px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  button, a { transition: none }
+}
