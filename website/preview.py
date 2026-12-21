@@ -6,10 +6,10 @@ import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
-from build import ROOT, build
+from build import FIGURES, ROOT, build
 
 DOCS = ROOT.parent / "docs"
-SOURCES = [ROOT / name for name in ("story.md", "template.html", "resources.html", "piece-52.html")]
+SOURCES = [ROOT / name for name in ("story.md", "template.html", "resources.html", *FIGURES.values())]
 ADDRESS = ("127.0.0.1", 8765)
 
 
@@ -58,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
         parts = path.split("/")
         if len(parts) == 3 and parts[1] in ("assets", "viewer"):
             asset = DOCS / parts[1] / parts[2]
-            if (asset.suffix in (".js", ".css", ".svg", ".png") and
+            if (asset.suffix in (".js", ".css", ".svg", ".png", ".webp") and
                     asset.is_file() and asset.resolve().is_relative_to(DOCS.resolve())):
                 return self.respond(mimetypes.guess_type(asset.name)[0], asset.read_bytes())
         self.send_error(404)

@@ -46,7 +46,15 @@
           <canvas id="surface" tabindex="0" aria-label="Diamond Dilemma Gold solution in three dimensions"
               aria-describedby="instructions">Diamond Dilemma Gold solution</canvas>
           <div id="instructions" class="sr-only">Drag or use the arrow keys to rotate. In the unfolded view, zoom in and drag to pan. Select a piece to see its number. Use plus or minus to zoom and Home to reset.</div>
-          <a id="fallback" href="assets/solution.png"><img alt="View the solution diagram" src="assets/solution.png"></a>
+          <a id="fallback" href="assets/solution.png" aria-label="View the unfolded solution at full size">
+            <noscript>
+              <picture>
+                <source type="image/webp" srcset="assets/solution.webp">
+                <img alt="Unfolded Gold solution" src="assets/solution.png" width="2234" height="1258">
+              </picture>
+            </noscript>
+            <span>View the unfolded solution</span>
+          </a>
         </div>
         <div class="readout">
           <div id="hint"><svg class="icon"><use href="#drag"/></svg><span>Drag to rotate</span></div>
@@ -167,6 +175,19 @@
   </label>
 </figure>
 <p>Jaap&#x27;s correction was one of the eight possibilities we had identified. So I had solved the puzzle exactly a week earlier. I didn&#x27;t have to move a single piece.</p>
+<figure id="unfolded-solution">
+  <a href="assets/solution.png">
+    <picture>
+      <source type="image/webp" srcset="assets/solution.webp">
+      <img src="assets/solution.png" width="2234" height="1258" loading="lazy" decoding="async"
+           alt="All 160 numbered pieces on the ten unfolded faces. Dashed lines and matching letters show where the gold line continues across the cuts.">
+    </picture>
+  </a>
+  <figcaption>
+    <a href="assets/solution.png">View full size</a>
+    <a href="assets/solution.png" download="Diamond-Dilemma-Gold.png">Download PNG</a>
+  </figcaption>
+</figure>
 <p>P.S. In another twist, Jaap added that &quot;today I was contacted by another person who has been actively searching for a gold solution, and they also found one&quot;. (If you are that other person, let me know and I can update this page).</p>
 </section>
 <section class="chapter" id="formal-verification"><h2>Formal verification</h2>
@@ -194,7 +215,11 @@
 <a class="repo" href="https://github.com/renidrag/diamond-dilemma-gold">GitHub <svg class="icon"><use href="#external"/></svg></a>
 
 </section>
-          <footer><small>Rob Gardiner</small><a href="#top">Back to top <svg class="icon"><use href="#down"/></svg></a></footer>
+          <footer>
+            <small>Rob Gardiner</small>
+            <small class="privacy">I use no tracking, cookies or analytics on this site.</small>
+            <a href="#top">Back to top <svg class="icon"><use href="#down"/></svg></a>
+          </footer>
         </div>
       </div>
     </article>

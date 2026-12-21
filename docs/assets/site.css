@@ -76,8 +76,15 @@ aside li a[aria-current] { box-shadow: inset 1px 0 var(--ink); border-color: var
   #piece-52 .nine-pieces { grid-column: 1/-1; grid-row: auto; width: min(100%,360px); justify-self: center }
   #piece-52 label { width: min(100%,165px); justify-self: center }
 }
+#unfolded-solution {
+  display: block; margin: 2.3rem 0; break-inside: avoid; text-align: center;
+  font-size: 15px; color: var(--muted);
+}
+#unfolded-solution > a { display: block; cursor: zoom-in }
+#unfolded-solution img { display: block; width: 100%; height: auto; margin-bottom: .65rem; mix-blend-mode: multiply }
+#unfolded-solution figcaption { display: flex; justify-content: center; gap: 1.5rem }
 .repo { font-size: 17px }
-footer { border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; margin-top: 54px; padding-top: 21px; color: var(--muted); font-size: 14px }
+footer { border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 54px; padding-top: 21px; color: var(--muted); font-size: 14px }
 footer small { font: inherit }
 footer a { text-decoration: none }
 footer .icon { transform: rotate(180deg) }
@@ -112,6 +119,7 @@ footer .icon { transform: rotate(180deg) }
   .chapter p, .chapter ul { font-size: 18px }
   .chapter h2 { font-size: 32px; margin-bottom: 15px }
   footer { margin-top: 36px }
+  footer .privacy { order: 1; width: 100%; text-wrap: pretty }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }

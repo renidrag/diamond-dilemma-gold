@@ -15,10 +15,14 @@
   const pointers = new Map();
   let selected = null, zoom = 1, flat = false, folding = false;
   let animation = 0, paint = 0, expanded = false, origin;
+  let contextLost = false;
 
   function draw() {
     paint = 0;
+    if (contextLost || !canvas.clientWidth || !canvas.clientHeight) return;
     surface.draw(selected);
+    // Leave the linked PNG in place until a full frame has been drawn.
+    if (!viewer.classList.contains("ready")) viewer.classList.add("ready");
   }
   function invalidate() {
     if (!paint) paint = requestAnimationFrame(draw);
@@ -183,8 +187,19 @@
       else select(null);
     }
   });
-  viewer.classList.add("ready");
-  draw();
+  canvas.addEventListener("contextlost", () => {
+    contextLost = true;
+    viewer.classList.remove("ready");
+    if (expanded) expand(false);
+  });
+  canvas.addEventListener("contextrestored", () => {
+    contextLost = false;
+    invalidate();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) invalidate();
+  });
   update();
   new ResizeObserver(invalidate).observe(canvas);
+  draw();
 })();

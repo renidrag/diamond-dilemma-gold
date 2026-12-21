@@ -107,6 +107,8 @@ On December 21st, 2026, Jaap responded "I did make a mistake. In tile 52 the two
 
 Jaap's correction was one of the eight possibilities we had identified. So I had solved the puzzle exactly a week earlier. I didn't have to move a single piece.
 
+{{unfolded}}
+
 P.S. In another twist, Jaap added that "today I was contacted by another person who has been actively searching for a gold solution, and they also found one". (If you are that other person, let me know and I can update this page).
 
 ## Formal verification

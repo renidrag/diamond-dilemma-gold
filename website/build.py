@@ -6,6 +6,7 @@ import re
 import unicodedata
 
 ROOT = Path(__file__).resolve().parent
+FIGURES = {"{{piece-52}}": "piece-52.html", "{{unfolded}}": "unfolded.html"}
 
 
 def slug(name):
@@ -32,8 +33,8 @@ def render_blocks(blocks):
             if in_list:
                 yield "</ul>"
                 in_list = False
-            if text == "{{piece-52}}":
-                yield (ROOT / "piece-52.html").read_text(encoding="utf-8").strip()
+            if text in FIGURES:
+                yield (ROOT / FIGURES[text]).read_text(encoding="utf-8").strip()
             else:
                 yield f"<p>{inline(text)}</p>"
     if in_list:

@@ -6,7 +6,7 @@ Open [../docs/index.html](../docs/index.html) directly in a browser. The puzzle,
 
 Edit [story.md](story.md) as plain text. Put `#` before the story title and `##` before each section heading. Separate paragraphs and headings with blank lines. Start each bullet with `- `. Blank lines between bullets are optional. For links use `[text](https://example.org/)`. Empty sections stay in the draft until you add text. Keep the final `## Code and data` heading for the link in [resources.html](resources.html).
 
-The marker `{{piece-52}}` on its own line between blank lines inserts the nine-piece figure from [piece-52.html](piece-52.html). Move the marker to move the figure. Both drawings work offline.
+Use `{{piece-52}}` for the nine-piece comparison and `{{unfolded}}` for the full solution diagram. Put each marker on its own line between blank lines. Move the marker to move the figure. Both work offline.
 
 ## Live preview
 

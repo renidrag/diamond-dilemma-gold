@@ -46,7 +46,15 @@
           <canvas id="surface" tabindex="0" aria-label="Diamond Dilemma Gold solution in three dimensions"
               aria-describedby="instructions">Diamond Dilemma Gold solution</canvas>
           <div id="instructions" class="sr-only">Drag or use the arrow keys to rotate. In the unfolded view, zoom in and drag to pan. Select a piece to see its number. Use plus or minus to zoom and Home to reset.</div>
-          <a id="fallback" href="assets/solution.png"><img alt="View the solution diagram" src="assets/solution.png"></a>
+          <a id="fallback" href="assets/solution.png" aria-label="View the unfolded solution at full size">
+            <noscript>
+              <picture>
+                <source type="image/webp" srcset="assets/solution.webp">
+                <img alt="Unfolded Gold solution" src="assets/solution.png" width="2234" height="1258">
+              </picture>
+            </noscript>
+            <span>View the unfolded solution</span>
+          </a>
         </div>
         <div class="readout">
           <div id="hint"><svg class="icon"><use href="#drag"/></svg><span>Drag to rotate</span></div>
@@ -71,7 +79,11 @@
         </aside>
         <div class="reading">
           <!-- STORY -->
-          <footer><small>Rob Gardiner</small><a href="#top">Back to top <svg class="icon"><use href="#down"/></svg></a></footer>
+          <footer>
+            <small>Rob Gardiner</small>
+            <small class="privacy">I use no tracking, cookies or analytics on this site.</small>
+            <a href="#top">Back to top <svg class="icon"><use href="#down"/></svg></a>
+          </footer>
         </div>
       </div>
     </article>
