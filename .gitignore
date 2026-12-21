@@ -1,0 +1,32 @@
+# macOS and Nova
+.DS_Store
+._*
+.nova/
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Lean 4 and Lake
+.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Native builds and CMake
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.dSYM/
