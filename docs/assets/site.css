@@ -20,7 +20,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400 }
 button, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent }
 button { cursor: pointer; padding: 0; border: none; background: none }
 button:disabled { cursor: default }
-a { text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-color: #a2a8a8 }
+a { text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-color: #838b8b }
 button, a { transition: color .18s, background .18s }
 [hidden] { display: none !important }
 :focus-visible { outline: 2px solid #936921; outline-offset: 4px }
@@ -44,10 +44,13 @@ h1 { font-size: clamp(74px, 7.6vw, 114px); line-height: .94; letter-spacing: -.0
 .story { border-top: 1px solid var(--hairline); background: #fffefa; padding-block: clamp(50px, 5.6vw, 90px) 42px }
 .story-layout { display: grid; grid-template-columns: 23% 1fr; gap: 5% }
 .reading { max-width: 700px; min-width: 0 }
-aside nav { position: sticky; top: 44px; margin-top: 6px; font-size: 15px }
-aside ol { list-style: none; padding: 0; margin: 0 0 24px }
-aside li a { display: block; padding: 8px 0 8px 18px; border-left: 1px solid var(--hairline); color: var(--muted); text-decoration: none }
-aside li a[aria-current] { box-shadow: inset 1px 0 var(--ink); border-color: var(--ink); color: var(--ink) }
+.contents {
+  position: sticky; top: 44px; align-self: start; margin-top: 6px; font-size: 15px;
+  max-height: calc(100vh - 66px); overflow-y: auto; padding: 6px; margin-left: -6px;
+}
+.contents ol { list-style: none; padding: 0; margin: 0 0 24px }
+.contents li a { display: block; padding: 8px 0 8px 18px; border-left: 1px solid var(--hairline); color: var(--muted); text-decoration: none }
+.contents li a[aria-current] { box-shadow: inset 1px 0 var(--ink); border-color: var(--ink); color: var(--ink) }
 .return { color: var(--muted); text-decoration: none }
 .chapter + .chapter { padding-top: 3.7rem }
 .chapter h2 { line-height: 1.1; font-size: clamp(32px, 2.8vw, 42px); letter-spacing: -.03em; margin: 0 0 1.15rem }
@@ -83,6 +86,23 @@ aside li a[aria-current] { box-shadow: inset 1px 0 var(--ink); border-color: var
 #unfolded-solution > a { display: block; cursor: zoom-in }
 #unfolded-solution img { display: block; width: 100%; height: auto; margin-bottom: .65rem; mix-blend-mode: multiply }
 #unfolded-solution figcaption { display: flex; justify-content: center; gap: 1.5rem }
+#solution-text {
+  margin: -1rem 0 2.3rem; border-block: 1px solid var(--hairline);
+  scroll-margin-top: 1rem; font: 16px/1.5 var(--sans);
+}
+#solution-text details + details { border-top: 1px solid var(--hairline) }
+#solution-text summary { padding: .7rem 0; cursor: pointer }
+#solution-text summary::marker { color: #88591c }
+#solution-text p { font: inherit; margin: .5rem 0 1rem; letter-spacing: normal }
+#solution-text table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-variant-numeric: tabular-nums }
+#solution-text caption { text-align: left; font-weight: 600; margin: .6rem 0 }
+#solution-text :is(th,td) { text-align: left; vertical-align: top; padding: .4rem; border-top: 1px solid var(--hairline) }
+#solution-text tbody th { font-weight: 400 }
+#solution-text tbody tr:nth-child(odd) { background: var(--paper) }
+@media (max-width: 480px) {
+  #solution-text table { font-size: 14px }
+  #solution-text :is(th,td) { padding: .35rem .2rem }
+}
 .repo { font-size: 17px }
 footer { border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 54px; padding-top: 21px; color: var(--muted); font-size: 14px }
 footer small { font: inherit }
@@ -98,11 +118,11 @@ footer .icon { transform: rotate(180deg) }
   .story-layout { grid-template-columns: 23% 1fr; gap: 6% }
 }
 @media (max-width: 880px) {
-  h1 { font-size: 8.7vw }
+  h1 { font-size: 8.35vw }
   .lead { font-size: 19px }
   .actions { font-size: 14px; gap: 22px }
   .story-layout { display: block }
-  aside { display: none }
+  .contents { display: none }
   .reading { margin-inline: auto }
 }
 @media (max-width: 720px) {
@@ -113,7 +133,7 @@ footer .icon { transform: rotate(180deg) }
   h1 { font-size: clamp(34px, 11.1vw, 74px); margin: 0; line-height: 1.05; letter-spacing: -.046em }
   h1 br { display: none }
   .lead { font-size: clamp(17px, 4.8vw, 22px); line-height: 1.4; max-width: 16em }
-  .actions { order: 2; margin-top: 10px; gap: 8vw; font-size: 15px }
+  .actions { order: 2; margin-top: 10px; gap: 8vw; font-size: 15px; flex-wrap: wrap; justify-content: center }
   .story { padding-block: 40px 28px }
   .chapter + .chapter { padding-top: 2.6rem }
   .chapter p, .chapter ul { font-size: 18px }
@@ -124,4 +144,33 @@ footer .icon { transform: rotate(180deg) }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
   button, a { transition: none }
+}
+
+@media print {
+  @page { margin: 17mm }
+  :root, html.viewing, .story { overflow: visible; background: white; color: black }
+  .skip, .actions, .hero .viewer, .contents, .return, footer a, footer .privacy,
+  #unfolded-solution figcaption, #piece-52 input, .repo .icon,
+  #solution-text details:not([open]), #solution-text summary { display: none !important }
+  .hero, .intro, .story-layout { display: block }
+  .wrap, .reading { width: auto; max-width: none; margin: 0; padding: 0 }
+  .story { padding: 0; border: none }
+  h1 { margin: 0; font-size: 28pt; text-align: left }
+  h1 br { display: none }
+  .lead { max-width: none; text-align: left; font-size: 14pt }
+  .chapter + .chapter { padding-top: 14pt }
+  .chapter h2 { font-size: 18pt; margin-bottom: 6pt; break-after: avoid }
+  .chapter p, .chapter ul { font-size: 11pt; line-height: 1.4; color: black; widows: 3; orphans: 3 }
+  .chapter :is(p, ul) + :is(p, ul) { margin-top: 7pt }
+  .chapter p, .chapter li { break-inside: avoid }
+  a { color: inherit; text-decoration: none }
+  #piece-52 { width: 110mm; max-width: 100%; margin-block: 12pt; font-size: 10pt }
+  #piece-52 img { max-height: 85mm; object-fit: contain }
+  #unfolded-solution { margin-block: 14pt }
+  #unfolded-solution img { margin: 0; mix-blend-mode: normal }
+  #solution-text { margin: 0; border: none; font-size: 10pt }
+  #solution-text tr { break-inside: avoid }
+  .repo { display: block; font-size: 10pt }
+  .repo::after { content: " — " attr(href) }
+  footer { margin-top: 12pt; padding-top: 8pt }
 }

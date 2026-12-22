@@ -442,6 +442,44 @@ globalThis.GoldSurface = (() => {
       return onSurface(tile,edgePoint(tile.v,port));
     }
 
+    // Bring a requested piece into view without changing the puzzle or its scale.
+    function reveal(cell) {
+      const tile = tiles[cell];
+      const point = onSurface(tile, tile.centre);
+      if (amount === 1) {
+        if (zoom > 1) focus = point;
+      } else {
+        const axis = unit(point);
+        const yaw = Math.atan2(-dot(axis,right0),dot(axis,front0));
+        const tilt = Math.asin(axis[2]);
+        // Keep the piece number upright. Side A runs from right to left.
+        const base = GoldModel.catalogueEdge(cells[cell],board.placements[cell].rotation,0);
+        const corners = cells[cell].vertices;
+        const right = sub(points[corners[base]],points[corners[(base+1)%3]]);
+        const [x,y] = basis(yaw,tilt);
+        const roll = Math.atan2(dot(right,y),dot(right,x));
+        setAngles({yaw:yaw/rad, tilt:tilt/rad, roll:roll/rad});
+      }
+    }
+
+    // A cut in the unfolded net can leave the centre of the canvas empty.
+    function centreCell() {
+      const direct = hit(...centre);
+      if (direct !== null) return direct;
+      let cell = null, distance = Infinity;
+      for (const {face} of frames) {
+        for (const tile of face.tiles) {
+          const p = project(onSurface(tile, tile.centre));
+          const d = Math.hypot(...sub(p,centre));
+          if (d < distance) {
+            cell = tile.i;
+            distance = d;
+          }
+        }
+      }
+      return cell;
+    }
+
     function zoomTo(value) {
       if (value <= 1) focus = [0,0,0];
       zoom = value;
@@ -534,7 +572,7 @@ globalThis.GoldSurface = (() => {
       return null;
     }
 
-    return {draw, hit, turn, unfold, pan, getAngles: () => angles, zoom: zoomTo};
+    return {draw, hit, turn, unfold, pan, reveal, centreCell, getAngles: () => angles, zoom: zoomTo};
   }
 
   return {create};

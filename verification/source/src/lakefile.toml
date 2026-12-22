@@ -1,0 +1,10 @@
+name = "goldcheck"
+version = "1.0.0"
+defaultTargets = ["campaign"]
+
+[[lean_lib]]
+name = "Gold"
+
+[[lean_exe]]
+name = "campaign"
+root = "Main"

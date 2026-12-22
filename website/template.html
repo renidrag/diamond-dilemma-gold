@@ -4,17 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbfaf6">
-  <title>Diamond Dilemma</title>
-  <meta name="description" content="Solving a 37 year old puzzle. All 365 line segments must join up to form a single closed loop.">
+  <title>Solving Diamond Dilemma, a 37-year-old puzzle</title>
+  <meta name="description" content="The solution to Diamond Dilemma Gold, the 1989 puzzle with an unclaimed £250,000 prize. Explore the interactive 3D solution and its mathematical proof.">
+  <link rel="canonical" href="https://diamonddilemma.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Diamond Dilemma">
+  <meta property="og:title" content="Solving Diamond Dilemma, a 37-year-old puzzle">
+  <meta property="og:description" content="The solution to Diamond Dilemma Gold, the 1989 puzzle with an unclaimed £250,000 prize. Explore the interactive 3D solution and its mathematical proof.">
+  <meta property="og:url" content="https://diamonddilemma.com/">
+  <meta property="og:image" content="https://diamonddilemma.com/assets/solution.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2234">
+  <meta property="og:image:height" content="1258">
+  <meta property="og:image:alt" content="The ten faces of Diamond Dilemma unfolded, showing one gold loop through all 160 pieces.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/diamond.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="viewer/viewer.css">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="viewer/viewer.css?v=2">
   <script defer src="viewer/data.js"></script>
   <script defer src="viewer/model.js"></script>
   <script defer src="viewer/fold.js"></script>
-  <script defer src="viewer/surface.js"></script>
-  <script defer src="viewer/controls.js"></script>
-  <script defer src="assets/site.js"></script>
+  <script defer src="viewer/surface.js?v=2"></script>
+  <script defer src="viewer/controls.js?v=2"></script>
+  <script defer src="assets/site.js?v=2"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,6 +37,8 @@
     <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.8 9 5.1v10.2l-9 5.1-9-5.1V6.9ZM3.3 7l8.7 5 8.7-5M12 12v10"/></symbol>
     <symbol id="net" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15M16 6v15"/></symbol>
     <symbol id="drag" viewBox="0 0 24 24"><path d="M3.4 8.6C5.2 7 8.4 6 12 6c5.5 0 10 2.6 10 6s-4.5 6-10 6-10-2.6-10-6M3 4.5v4.7h5"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5m0 13L12 22l-3.5-3.5m-3-10L2 12l3.5 3.5m13-7L22 12l-3.5 3.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9.5A8.8 8.8 0 1 1 4 16"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
@@ -31,21 +46,22 @@
     <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6"/></symbol>
   </svg>
   <a class="skip" href="#story">Skip to the story</a>
+  <a class="skip" href="#solution-text">Skip to the solution in text</a>
   <main>
     <section class="hero wrap" id="solution" aria-labelledby="title">
       <div class="intro">
         <h1 id="title">Diamond <br>Dilemma</h1>
         <p class="lead" id="story-title"><!-- TITLE --></p>
         <div class="actions">
-          <a href="#story">Read the story <svg class="icon"><use href="#down"/></svg></a>
+          <a href="#story">Read the story <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           <a href="#code-and-data">Code and data</a>
         </div>
       </div>
       <section class="viewer" id="viewer" aria-label="Interactive Gold solution">
         <div class="stage">
           <canvas id="surface" tabindex="0" aria-label="Diamond Dilemma Gold solution in three dimensions"
-              aria-describedby="instructions">Diamond Dilemma Gold solution</canvas>
-          <div id="instructions" class="sr-only">Drag or use the arrow keys to rotate. In the unfolded view, zoom in and drag to pan. Select a piece to see its number. Use plus or minus to zoom and Home to reset.</div>
+              aria-describedby="instructions" aria-details="solution-text">Diamond Dilemma Gold solution</canvas>
+          <div id="instructions" class="sr-only">Drag or use the arrow keys to rotate. When unfolded, zoom in to pan. Press Enter or Space to select the centre piece, then again for the next number. Hold Shift to go back. Use plus or minus to zoom, Home to reset and Escape to close. Use Move and select pieces to find any piece by number.</div>
           <a id="fallback" href="assets/solution.png" aria-label="View the unfolded solution at full size">
             <noscript>
               <picture>
@@ -57,32 +73,45 @@
           </a>
         </div>
         <div class="readout">
-          <div id="hint"><svg class="icon"><use href="#drag"/></svg><span>Drag to rotate</span></div>
-          <div id="selection" hidden><span id="piece" role="status"></span><button id="dismiss" aria-label="Deselect piece"><svg class="icon"><use href="#close"/></svg></button></div>
+          <div id="hint"><svg class="icon" aria-hidden="true"><use href="#drag"/></svg><span>Drag to rotate</span><span class="key-hint">Enter to select</span></div>
+          <span id="announce" class="sr-only" role="status" aria-atomic="true"></span>
+          <div id="selection" hidden><span id="piece"></span><button id="dismiss" aria-label="Deselect piece"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
         </div>
         <div class="tools" aria-label="View controls" role="group">
-          <button id="fold-view" aria-controls="surface"><svg class="icon"><use href="#net"/></svg><span>Unfold</span></button>
-          <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg class="icon"><use href="#minus"/></svg></button>
-          <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon"><use href="#plus"/></svg></button>
-          <button id="reset-view" aria-label="Reset view" title="Reset view"><svg class="icon"><use href="#reset"/></svg></button>
-          <button id="expand-view" aria-label="Expand viewer" title="Expand viewer"><svg class="icon"><use href="#expand"/></svg></button>
+          <button id="fold-view" aria-controls="surface"><svg class="icon" aria-hidden="true"><use href="#net"/></svg><span>Unfold</span></button>
+          <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+          <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          <button id="reset-view" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+          <button id="expand-view" aria-haspopup="dialog" aria-label="Expand viewer" title="Expand viewer"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button id="move-view" aria-expanded="false" aria-controls="move-tools" aria-label="Move and select pieces" title="Move and select pieces"><svg class="icon" aria-hidden="true"><use href="#move"/></svg></button>
+        </div>
+        <div id="move-tools" hidden>
+          <div role="group" aria-label="Move the view">
+            <button id="move-left" aria-label="Move left" title="Move left"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="move-up" aria-label="Move up" title="Move up"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="move-down" aria-label="Move down" title="Move down"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="move-right" aria-label="Move right" title="Move right"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <form id="find" aria-label="Find a piece">
+            <label for="number">Piece</label>
+            <input id="number" type="number" inputmode="numeric" enterkeyhint="go" min="1" max="160" required autocomplete="off">
+            <button type="submit">Go</button>
+          </form>
         </div>
       </section>
     </section>
     <article class="story" id="story" aria-labelledby="story-title">
       <div class="story-layout wrap">
-        <aside>
-          <nav aria-label="Story contents">
-            <ol><!-- CONTENTS --></ol>
-            <a class="return" href="#solution"><svg class="icon"><use href="#cube"/></svg>Back to puzzle</a>
-          </nav>
-        </aside>
+        <nav class="contents" aria-label="Story contents">
+          <ol><!-- CONTENTS --></ol>
+          <a class="return" href="#solution"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Back to puzzle</a>
+        </nav>
         <div class="reading">
           <!-- STORY -->
           <footer>
             <small>Rob Gardiner</small>
             <small class="privacy">I use no tracking, cookies or analytics on this site.</small>
-            <a href="#top">Back to top <svg class="icon"><use href="#down"/></svg></a>
+            <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           </footer>
         </div>
       </div>

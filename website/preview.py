@@ -6,10 +6,11 @@ import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
-from build import FIGURES, ROOT, build
+from build import BOARD, FIGURES, ROOT, TOUR, build
 
 DOCS = ROOT.parent / "docs"
-SOURCES = [ROOT / name for name in ("story.md", "template.html", "resources.html", *FIGURES.values())]
+SOURCES = [BOARD, TOUR] + [ROOT / name for name in (
+    "story.md", "template.html", "resources.html", *FIGURES.values())]
 ADDRESS = ("127.0.0.1", 8765)
 
 

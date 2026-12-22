@@ -36,10 +36,12 @@
 #fallback span { flex-shrink: 0 }
 /* The canvas needs a measured size to draw its first frame behind the diagram. */
 .viewer:not(.ready) #surface { visibility: hidden }
-.viewer:not(.ready) :is(.tools,.readout), .ready #fallback { display: none }
+.viewer:not(.ready) :is(.tools,.readout,#move-tools), .ready #fallback { display: none }
 .readout, .tools, #hint, #selection, .viewer button { display: flex; align-items: center; justify-content: center }
 .readout { grid-area: 2 / 2; font-size: 14px; color: var(--muted); letter-spacing: .002em; padding-right: 20px }
 #hint { gap: 9px }
+#hint .key-hint, .viewer:has(#surface:focus-visible) #hint > :not(.key-hint) { display: none }
+.viewer:has(#surface:focus-visible) #hint .key-hint { display: inline }
 #hint .icon { width: 22px; height: 22px; stroke-width: 1.5 }
 #selection { color: var(--ink); font-variant-numeric: tabular-nums }
 #selection button { width: 32px; height: 32px; margin-right: -8px }
@@ -47,27 +49,42 @@
 .tools { grid-area: 2 / 3; gap: 2px }
 .tools::before { content: ""; height: 22px; width: 1px; background: #d0d0c5; margin-right: 11px }
 .viewer button { width: 40px; height: 40px; border-radius: 50%; color: #435057 }
-.viewer button:disabled { opacity: .35 }
+.viewer button[aria-disabled="true"] { opacity: .35; cursor: default }
+#move-view[aria-expanded="true"] { background: #16253112; color: #101d26 }
+#move-tools, #move-tools > * { display: flex; align-items: center; justify-content: center }
+#move-tools { grid-column: 1 / -1; grid-row: 3; gap: 1rem; flex-wrap: wrap; row-gap: 0 }
+#move-tools button { width: 36px; height: 36px }
+#move-left .icon { transform: rotate(180deg) }
+#move-up .icon { transform: rotate(-90deg) }
+#move-down .icon { transform: rotate(90deg) }
+#find { gap: 6px; font-size: 14px }
+#number {
+  width: 4em; font: 16px var(--sans); font-variant-numeric: tabular-nums; padding: 5px;
+  color: inherit; background: transparent; border: 1px solid var(--muted); border-radius: 4px;
+}
+#find button { text-decoration: underline; text-underline-offset: .2em }
+#move-tools :focus-visible, .tools :focus-visible { outline-offset: -1px }
 #fold-view { width: auto; min-width: 90px; gap: 8px; padding: 0 10px; font-size: 14px; border-radius: 6px }
 @media (hover:hover) {
-  .viewer button:enabled:hover { background: #1625310c; color: #101d26 }
+  .viewer button:not([aria-disabled="true"]):hover { background: #1625310c; color: #101d26 }
 }
 html.viewing { overflow: hidden }
 .viewer.expanded {
   background: var(--paper); position: fixed; inset: 0; width: 100%; margin: 0;
   height: 100%; height: 100dvh; z-index: 10; padding: 8px 8px max(20px,env(safe-area-inset-bottom));
 }
-@media (max-width: 1024px) {
+@media (max-width: 1130px) {
   .viewer { height: 46vw }
   .readout { font-size: 13px; padding-right: 15px }
   #fold-view { font-size: 13px; padding-inline: 6px; min-width: 76px }
   .tools { gap: 0 }
   .tools::before { margin-right: 8px }
 }
-@media (max-width: 860px) {
+@media (max-width: 950px) {
   .viewer { height: 50vw; grid-template-rows: minmax(0,1fr) 30px 46px }
   .viewer button { height: 42px; width: 42px }
   .tools { grid-area: 3 / 1 / 4 / -1 }
+  #move-tools { grid-row: 4 }
   .tools::before { display: none }
   .readout { grid-area: 2 / 1 / 3 / -1; padding: 0; font-size: 13px }
   #fold-view { font-size: 14px; margin-right: 7px; min-width: 86px }
@@ -77,5 +94,13 @@ html.viewing { overflow: hidden }
 }
 @media (max-width: 720px) {
   .viewer { height: clamp(290px,85vw,490px); width: 100% }
+}
+@media (max-width: 395px), (min-width: 721px) and (max-width: 800px) {
+  .tools button { width: 36px }
+  #fold-view { margin-right: 0; min-width: 76px; font-size: 13px; gap: 4px; padding: 0 3px }
+  #move-tools { gap: 0 }
+  #move-tools button { width: 32px }
+  #find { gap: 3px; font-size: 13px }
+  #number { width: 3.6em }
 }
 @media (prefers-reduced-motion: reduce) { .stage::before { transition: none } }

@@ -4,17 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbfaf6">
-  <title>Diamond Dilemma</title>
-  <meta name="description" content="Solving a 37 year old puzzle. All 365 line segments must join up to form a single closed loop.">
+  <title>Solving Diamond Dilemma, a 37-year-old puzzle</title>
+  <meta name="description" content="The solution to Diamond Dilemma Gold, the 1989 puzzle with an unclaimed £250,000 prize. Explore the interactive 3D solution and its mathematical proof.">
+  <link rel="canonical" href="https://diamonddilemma.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Diamond Dilemma">
+  <meta property="og:title" content="Solving Diamond Dilemma, a 37-year-old puzzle">
+  <meta property="og:description" content="The solution to Diamond Dilemma Gold, the 1989 puzzle with an unclaimed £250,000 prize. Explore the interactive 3D solution and its mathematical proof.">
+  <meta property="og:url" content="https://diamonddilemma.com/">
+  <meta property="og:image" content="https://diamonddilemma.com/assets/solution.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2234">
+  <meta property="og:image:height" content="1258">
+  <meta property="og:image:alt" content="The ten faces of Diamond Dilemma unfolded, showing one gold loop through all 160 pieces.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/diamond.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="viewer/viewer.css">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="viewer/viewer.css?v=2">
   <script defer src="viewer/data.js"></script>
   <script defer src="viewer/model.js"></script>
   <script defer src="viewer/fold.js"></script>
-  <script defer src="viewer/surface.js"></script>
-  <script defer src="viewer/controls.js"></script>
-  <script defer src="assets/site.js"></script>
+  <script defer src="viewer/surface.js?v=2"></script>
+  <script defer src="viewer/controls.js?v=2"></script>
+  <script defer src="assets/site.js?v=2"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,6 +37,8 @@
     <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.8 9 5.1v10.2l-9 5.1-9-5.1V6.9ZM3.3 7l8.7 5 8.7-5M12 12v10"/></symbol>
     <symbol id="net" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15M16 6v15"/></symbol>
     <symbol id="drag" viewBox="0 0 24 24"><path d="M3.4 8.6C5.2 7 8.4 6 12 6c5.5 0 10 2.6 10 6s-4.5 6-10 6-10-2.6-10-6M3 4.5v4.7h5"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5m0 13L12 22l-3.5-3.5m-3-10L2 12l3.5 3.5m13-7L22 12l-3.5 3.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9.5A8.8 8.8 0 1 1 4 16"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
@@ -31,21 +46,22 @@
     <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6"/></symbol>
   </svg>
   <a class="skip" href="#story">Skip to the story</a>
+  <a class="skip" href="#solution-text">Skip to the solution in text</a>
   <main>
     <section class="hero wrap" id="solution" aria-labelledby="title">
       <div class="intro">
         <h1 id="title">Diamond <br>Dilemma</h1>
         <p class="lead" id="story-title">Solving a 37 year old puzzle</p>
         <div class="actions">
-          <a href="#story">Read the story <svg class="icon"><use href="#down"/></svg></a>
+          <a href="#story">Read the story <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           <a href="#code-and-data">Code and data</a>
         </div>
       </div>
       <section class="viewer" id="viewer" aria-label="Interactive Gold solution">
         <div class="stage">
           <canvas id="surface" tabindex="0" aria-label="Diamond Dilemma Gold solution in three dimensions"
-              aria-describedby="instructions">Diamond Dilemma Gold solution</canvas>
-          <div id="instructions" class="sr-only">Drag or use the arrow keys to rotate. In the unfolded view, zoom in and drag to pan. Select a piece to see its number. Use plus or minus to zoom and Home to reset.</div>
+              aria-describedby="instructions" aria-details="solution-text">Diamond Dilemma Gold solution</canvas>
+          <div id="instructions" class="sr-only">Drag or use the arrow keys to rotate. When unfolded, zoom in to pan. Press Enter or Space to select the centre piece, then again for the next number. Hold Shift to go back. Use plus or minus to zoom, Home to reset and Escape to close. Use Move and select pieces to find any piece by number.</div>
           <a id="fallback" href="assets/solution.png" aria-label="View the unfolded solution at full size">
             <noscript>
               <picture>
@@ -57,23 +73,37 @@
           </a>
         </div>
         <div class="readout">
-          <div id="hint"><svg class="icon"><use href="#drag"/></svg><span>Drag to rotate</span></div>
-          <div id="selection" hidden><span id="piece" role="status"></span><button id="dismiss" aria-label="Deselect piece"><svg class="icon"><use href="#close"/></svg></button></div>
+          <div id="hint"><svg class="icon" aria-hidden="true"><use href="#drag"/></svg><span>Drag to rotate</span><span class="key-hint">Enter to select</span></div>
+          <span id="announce" class="sr-only" role="status" aria-atomic="true"></span>
+          <div id="selection" hidden><span id="piece"></span><button id="dismiss" aria-label="Deselect piece"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
         </div>
         <div class="tools" aria-label="View controls" role="group">
-          <button id="fold-view" aria-controls="surface"><svg class="icon"><use href="#net"/></svg><span>Unfold</span></button>
-          <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg class="icon"><use href="#minus"/></svg></button>
-          <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon"><use href="#plus"/></svg></button>
-          <button id="reset-view" aria-label="Reset view" title="Reset view"><svg class="icon"><use href="#reset"/></svg></button>
-          <button id="expand-view" aria-label="Expand viewer" title="Expand viewer"><svg class="icon"><use href="#expand"/></svg></button>
+          <button id="fold-view" aria-controls="surface"><svg class="icon" aria-hidden="true"><use href="#net"/></svg><span>Unfold</span></button>
+          <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+          <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          <button id="reset-view" aria-label="Reset view" title="Reset view"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+          <button id="expand-view" aria-haspopup="dialog" aria-label="Expand viewer" title="Expand viewer"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+          <button id="move-view" aria-expanded="false" aria-controls="move-tools" aria-label="Move and select pieces" title="Move and select pieces"><svg class="icon" aria-hidden="true"><use href="#move"/></svg></button>
+        </div>
+        <div id="move-tools" hidden>
+          <div role="group" aria-label="Move the view">
+            <button id="move-left" aria-label="Move left" title="Move left"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="move-up" aria-label="Move up" title="Move up"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="move-down" aria-label="Move down" title="Move down"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="move-right" aria-label="Move right" title="Move right"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <form id="find" aria-label="Find a piece">
+            <label for="number">Piece</label>
+            <input id="number" type="number" inputmode="numeric" enterkeyhint="go" min="1" max="160" required autocomplete="off">
+            <button type="submit">Go</button>
+          </form>
         </div>
       </section>
     </section>
     <article class="story" id="story" aria-labelledby="story-title">
       <div class="story-layout wrap">
-        <aside>
-          <nav aria-label="Story contents">
-            <ol><li><a href="#eternity-and-eternity-ii">Eternity and Eternity II</a></li>
+        <nav class="contents" aria-label="Story contents">
+          <ol><li><a href="#eternity-and-eternity-ii">Eternity and Eternity II</a></li>
 <li><a href="#difficulty">Difficulty</a></li>
 <li><a href="#the-start">The start</a></li>
 <li><a href="#the-search">The search</a></li>
@@ -84,9 +114,8 @@
 <li><a href="#is-the-solution-unique">Is the solution unique?</a></li>
 <li><a href="#addendum-a-security-incident">Addendum - a security incident</a></li>
 <li><a href="#code-and-data">Code and data</a></li></ol>
-            <a class="return" href="#solution"><svg class="icon"><use href="#cube"/></svg>Back to puzzle</a>
-          </nav>
-        </aside>
+          <a class="return" href="#solution"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>Back to puzzle</a>
+        </nav>
         <div class="reading">
           <div class="chapter" id="diamond-dilemma">
 <p><a href="https://www.jaapsch.net/puzzles/diamdil.htm">Diamond Dilemma</a> is an edge-matching puzzle from 1989. I solved it December 14th, 2026. To my knowledge, no solution to the Gold challenge had previously been published.</p>
@@ -188,6 +217,432 @@
     <a href="assets/solution.png" download="Diamond-Dilemma-Gold.png">Download PNG</a>
   </figcaption>
 </figure>
+<div id="solution-text" tabindex="-1">
+  <details>
+    <summary>Piece positions and orientations</summary>
+    <p>Hold the diamond with a point at the top. U0 is the upper face with piece 119 at its tip. L0 is directly below it. The next pair of faces to the right is U1 and L1, and so on.</p>
+    <p>Look directly at each face. Count the rows from the middle of the diamond towards the tip. Read each row from left to right. The first piece in each row points towards the tip. Alternate the direction of the pieces along the row.</p>
+    <p>With a piece’s number upright, A is the bottom edge, B the left edge and C the right edge. The letter after each number tells you which edge to place horizontally.</p>
+    <table>
+      <caption>All 160 pieces</caption>
+      <thead><tr><th scope="col">Face</th><th scope="col">Row</th><th scope="col">Pieces from left to right</th></tr></thead>
+      <tbody><tr><th scope="row">U0</th><td>1</td><td>66&nbsp;C, 108&nbsp;C, 111&nbsp;C, 5&nbsp;A, 104&nbsp;B, 85&nbsp;C, 3&nbsp;B</td></tr>
+<tr><th scope="row">U0</th><td>2</td><td>45&nbsp;C, 38&nbsp;B, 69&nbsp;A, 17&nbsp;C, 115&nbsp;A</td></tr>
+<tr><th scope="row">U0</th><td>3</td><td>133&nbsp;A, 23&nbsp;A, 91&nbsp;B</td></tr>
+<tr><th scope="row">U0</th><td>4</td><td>119&nbsp;A</td></tr>
+<tr><th scope="row">U1</th><td>1</td><td>144&nbsp;A, 14&nbsp;C, 30&nbsp;C, 26&nbsp;A, 37&nbsp;C, 40&nbsp;B, 106&nbsp;C</td></tr>
+<tr><th scope="row">U1</th><td>2</td><td>155&nbsp;A, 46&nbsp;B, 24&nbsp;C, 60&nbsp;C, 9&nbsp;A</td></tr>
+<tr><th scope="row">U1</th><td>3</td><td>63&nbsp;B, 121&nbsp;A, 21&nbsp;B</td></tr>
+<tr><th scope="row">U1</th><td>4</td><td>146&nbsp;B</td></tr>
+<tr><th scope="row">U2</th><td>1</td><td>110&nbsp;A, 142&nbsp;B, 130&nbsp;C, 116&nbsp;A, 97&nbsp;B, 124&nbsp;B, 93&nbsp;B</td></tr>
+<tr><th scope="row">U2</th><td>2</td><td>81&nbsp;B, 53&nbsp;B, 128&nbsp;A, 105&nbsp;C, 99&nbsp;A</td></tr>
+<tr><th scope="row">U2</th><td>3</td><td>109&nbsp;C, 136&nbsp;B, 150&nbsp;B</td></tr>
+<tr><th scope="row">U2</th><td>4</td><td>33&nbsp;C</td></tr>
+<tr><th scope="row">U3</th><td>1</td><td>86&nbsp;A, 134&nbsp;B, 137&nbsp;B, 160&nbsp;A, 49&nbsp;C, 132&nbsp;B, 10&nbsp;B</td></tr>
+<tr><th scope="row">U3</th><td>2</td><td>34&nbsp;A, 36&nbsp;B, 6&nbsp;B, 27&nbsp;B, 148&nbsp;C</td></tr>
+<tr><th scope="row">U3</th><td>3</td><td>77&nbsp;C, 56&nbsp;B, 8&nbsp;C</td></tr>
+<tr><th scope="row">U3</th><td>4</td><td>153&nbsp;C</td></tr>
+<tr><th scope="row">U4</th><td>1</td><td>20&nbsp;A, 73&nbsp;C, 82&nbsp;B, 67&nbsp;C, 42&nbsp;B, 94&nbsp;A, 7&nbsp;B</td></tr>
+<tr><th scope="row">U4</th><td>2</td><td>156&nbsp;B, 1&nbsp;A, 139&nbsp;C, 58&nbsp;C, 102&nbsp;C</td></tr>
+<tr><th scope="row">U4</th><td>3</td><td>135&nbsp;A, 55&nbsp;B, 147&nbsp;A</td></tr>
+<tr><th scope="row">U4</th><td>4</td><td>149&nbsp;A</td></tr>
+<tr><th scope="row">L0</th><td>1</td><td>84&nbsp;B, 151&nbsp;A, 79&nbsp;A, 32&nbsp;C, 31&nbsp;B, 87&nbsp;A, 140&nbsp;A</td></tr>
+<tr><th scope="row">L0</th><td>2</td><td>48&nbsp;C, 92&nbsp;C, 64&nbsp;B, 96&nbsp;C, 100&nbsp;A</td></tr>
+<tr><th scope="row">L0</th><td>3</td><td>51&nbsp;C, 154&nbsp;C, 13&nbsp;A</td></tr>
+<tr><th scope="row">L0</th><td>4</td><td>159&nbsp;B</td></tr>
+<tr><th scope="row">L1</th><td>1</td><td>103&nbsp;A, 22&nbsp;C, 11&nbsp;A, 44&nbsp;B, 114&nbsp;A, 78&nbsp;C, 90&nbsp;A</td></tr>
+<tr><th scope="row">L1</th><td>2</td><td>152&nbsp;B, 18&nbsp;C, 141&nbsp;B, 143&nbsp;B, 118&nbsp;B</td></tr>
+<tr><th scope="row">L1</th><td>3</td><td>2&nbsp;A, 52&nbsp;C, 35&nbsp;C</td></tr>
+<tr><th scope="row">L1</th><td>4</td><td>57&nbsp;B</td></tr>
+<tr><th scope="row">L2</th><td>1</td><td>28&nbsp;A, 12&nbsp;B, 129&nbsp;C, 107&nbsp;A, 122&nbsp;B, 158&nbsp;A, 47&nbsp;C</td></tr>
+<tr><th scope="row">L2</th><td>2</td><td>29&nbsp;A, 68&nbsp;A, 74&nbsp;B, 19&nbsp;C, 76&nbsp;C</td></tr>
+<tr><th scope="row">L2</th><td>3</td><td>16&nbsp;C, 138&nbsp;A, 145&nbsp;A</td></tr>
+<tr><th scope="row">L2</th><td>4</td><td>43&nbsp;A</td></tr>
+<tr><th scope="row">L3</th><td>1</td><td>89&nbsp;C, 117&nbsp;A, 54&nbsp;B, 62&nbsp;B, 126&nbsp;C, 59&nbsp;C, 88&nbsp;B</td></tr>
+<tr><th scope="row">L3</th><td>2</td><td>120&nbsp;B, 131&nbsp;B, 65&nbsp;A, 123&nbsp;B, 98&nbsp;B</td></tr>
+<tr><th scope="row">L3</th><td>3</td><td>71&nbsp;C, 75&nbsp;B, 83&nbsp;B</td></tr>
+<tr><th scope="row">L3</th><td>4</td><td>80&nbsp;C</td></tr>
+<tr><th scope="row">L4</th><td>1</td><td>101&nbsp;B, 50&nbsp;B, 4&nbsp;C, 112&nbsp;B, 157&nbsp;C, 125&nbsp;B, 25&nbsp;C</td></tr>
+<tr><th scope="row">L4</th><td>2</td><td>127&nbsp;A, 39&nbsp;A, 41&nbsp;C, 70&nbsp;B, 113&nbsp;C</td></tr>
+<tr><th scope="row">L4</th><td>3</td><td>15&nbsp;C, 72&nbsp;B, 61&nbsp;A</td></tr>
+<tr><th scope="row">L4</th><td>4</td><td>95&nbsp;A</td></tr></tbody>
+    </table>
+  </details>
+  <details>
+    <summary>Follow the 365 gold segments</summary>
+    <p>Start on piece 1 at A3. With the number upright, start at the bottom right corner and follow the edges clockwise. A is the bottom edge, B the left and C the right. Count the eleven positions on each edge from 1 to 11 in that direction.</p>
+    <p>Follow the gold line from entry to exit. The next row starts across the join on the neighbouring piece. Step 365 returns to A3 on piece 1.</p>
+    <table>
+      <caption>The complete gold loop</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">Piece</th><th scope="col">Entry</th><th scope="col">Exit</th></tr></thead>
+      <tbody><tr><th scope="row">1</th><td>1</td><td>A3</td><td>C7</td></tr>
+<tr><th scope="row">2</th><td>156</td><td>A5</td><td>C11</td></tr>
+<tr><th scope="row">3</th><td>148</td><td>B1</td><td>C1</td></tr>
+<tr><th scope="row">4</th><td>132</td><td>B11</td><td>A1</td></tr>
+<tr><th scope="row">5</th><td>49</td><td>B11</td><td>A5</td></tr>
+<tr><th scope="row">6</th><td>160</td><td>B7</td><td>C8</td></tr>
+<tr><th scope="row">7</th><td>137</td><td>A4</td><td>B5</td></tr>
+<tr><th scope="row">8</th><td>54</td><td>B7</td><td>A11</td></tr>
+<tr><th scope="row">9</th><td>117</td><td>C1</td><td>C3</td></tr>
+<tr><th scope="row">10</th><td>54</td><td>A9</td><td>C1</td></tr>
+<tr><th scope="row">11</th><td>62</td><td>C11</td><td>B8</td></tr>
+<tr><th scope="row">12</th><td>65</td><td>A4</td><td>C9</td></tr>
+<tr><th scope="row">13</th><td>131</td><td>A3</td><td>A9</td></tr>
+<tr><th scope="row">14</th><td>65</td><td>C3</td><td>B10</td></tr>
+<tr><th scope="row">15</th><td>123</td><td>C2</td><td>B11</td></tr>
+<tr><th scope="row">16</th><td>83</td><td>B1</td><td>A4</td></tr>
+<tr><th scope="row">17</th><td>75</td><td>A8</td><td>A9</td></tr>
+<tr><th scope="row">18</th><td>83</td><td>A3</td><td>B8</td></tr>
+<tr><th scope="row">19</th><td>123</td><td>B4</td><td>C6</td></tr>
+<tr><th scope="row">20</th><td>65</td><td>B6</td><td>A6</td></tr>
+<tr><th scope="row">21</th><td>62</td><td>B6</td><td>A8</td></tr>
+<tr><th scope="row">22</th><td>126</td><td>B4</td><td>A8</td></tr>
+<tr><th scope="row">23</th><td>59</td><td>A4</td><td>C11</td></tr>
+<tr><th scope="row">24</th><td>98</td><td>B1</td><td>B6</td></tr>
+<tr><th scope="row">25</th><td>59</td><td>C6</td><td>B4</td></tr>
+<tr><th scope="row">26</th><td>88</td><td>A8</td><td>B2</td></tr>
+<tr><th scope="row">27</th><td>10</td><td>B10</td><td>A8</td></tr>
+<tr><th scope="row">28</th><td>20</td><td>B4</td><td>A11</td></tr>
+<tr><th scope="row">29</th><td>101</td><td>B1</td><td>A11</td></tr>
+<tr><th scope="row">30</th><td>88</td><td>C1</td><td>A2</td></tr>
+<tr><th scope="row">31</th><td>59</td><td>B10</td><td>C3</td></tr>
+<tr><th scope="row">32</th><td>98</td><td>B9</td><td>C10</td></tr>
+<tr><th scope="row">33</th><td>127</td><td>C2</td><td>C6</td></tr>
+<tr><th scope="row">34</th><td>98</td><td>C6</td><td>C3</td></tr>
+<tr><th scope="row">35</th><td>127</td><td>C9</td><td>A2</td></tr>
+<tr><th scope="row">36</th><td>50</td><td>B10</td><td>C10</td></tr>
+<tr><th scope="row">37</th><td>101</td><td>C2</td><td>B11</td></tr>
+<tr><th scope="row">38</th><td>20</td><td>A1</td><td>C2</td></tr>
+<tr><th scope="row">39</th><td>73</td><td>B10</td><td>A9</td></tr>
+<tr><th scope="row">40</th><td>82</td><td>C3</td><td>C8</td></tr>
+<tr><th scope="row">41</th><td>73</td><td>A4</td><td>C7</td></tr>
+<tr><th scope="row">42</th><td>156</td><td>B5</td><td>A8</td></tr>
+<tr><th scope="row">43</th><td>1</td><td>C4</td><td>B11</td></tr>
+<tr><th scope="row">44</th><td>139</td><td>A1</td><td>C8</td></tr>
+<tr><th scope="row">45</th><td>67</td><td>C4</td><td>A11</td></tr>
+<tr><th scope="row">46</th><td>42</td><td>C1</td><td>B9</td></tr>
+<tr><th scope="row">47</th><td>157</td><td>C3</td><td>B2</td></tr>
+<tr><th scope="row">48</th><td>112</td><td>A10</td><td>C9</td></tr>
+<tr><th scope="row">49</th><td>4</td><td>A3</td><td>C9</td></tr>
+<tr><th scope="row">50</th><td>82</td><td>B3</td><td>B9</td></tr>
+<tr><th scope="row">51</th><td>4</td><td>C3</td><td>B11</td></tr>
+<tr><th scope="row">52</th><td>50</td><td>A1</td><td>B5</td></tr>
+<tr><th scope="row">53</th><td>127</td><td>A7</td><td>B6</td></tr>
+<tr><th scope="row">54</th><td>39</td><td>B6</td><td>C2</td></tr>
+<tr><th scope="row">55</th><td>41</td><td>B10</td><td>B7</td></tr>
+<tr><th scope="row">56</th><td>39</td><td>C5</td><td>C11</td></tr>
+<tr><th scope="row">57</th><td>41</td><td>B1</td><td>A5</td></tr>
+<tr><th scope="row">58</th><td>70</td><td>C7</td><td>B11</td></tr>
+<tr><th scope="row">59</th><td>61</td><td>A1</td><td>C7</td></tr>
+<tr><th scope="row">60</th><td>72</td><td>A5</td><td>C6</td></tr>
+<tr><th scope="row">61</th><td>15</td><td>A6</td><td>C10</td></tr>
+<tr><th scope="row">62</th><td>39</td><td>A2</td><td>A8</td></tr>
+<tr><th scope="row">63</th><td>15</td><td>C4</td><td>B8</td></tr>
+<tr><th scope="row">64</th><td>83</td><td>C4</td><td>C8</td></tr>
+<tr><th scope="row">65</th><td>15</td><td>B4</td><td>A10</td></tr>
+<tr><th scope="row">66</th><td>72</td><td>C2</td><td>B9</td></tr>
+<tr><th scope="row">67</th><td>95</td><td>A3</td><td>A6</td></tr>
+<tr><th scope="row">68</th><td>72</td><td>B6</td><td>B2</td></tr>
+<tr><th scope="row">69</th><td>95</td><td>A10</td><td>B6</td></tr>
+<tr><th scope="row">70</th><td>159</td><td>A6</td><td>C10</td></tr>
+<tr><th scope="row">71</th><td>57</td><td>A2</td><td>C5</td></tr>
+<tr><th scope="row">72</th><td>43</td><td>C7</td><td>B11</td></tr>
+<tr><th scope="row">73</th><td>80</td><td>B1</td><td>A11</td></tr>
+<tr><th scope="row">74</th><td>95</td><td>C1</td><td>C5</td></tr>
+<tr><th scope="row">75</th><td>80</td><td>A7</td><td>B9</td></tr>
+<tr><th scope="row">76</th><td>43</td><td>B3</td><td>A8</td></tr>
+<tr><th scope="row">77</th><td>138</td><td>A4</td><td>C7</td></tr>
+<tr><th scope="row">78</th><td>145</td><td>C5</td><td>B4</td></tr>
+<tr><th scope="row">79</th><td>71</td><td>B8</td><td>A9</td></tr>
+<tr><th scope="row">80</th><td>75</td><td>C3</td><td>C5</td></tr>
+<tr><th scope="row">81</th><td>71</td><td>A7</td><td>C9</td></tr>
+<tr><th scope="row">82</th><td>131</td><td>B3</td><td>B6</td></tr>
+<tr><th scope="row">83</th><td>71</td><td>C6</td><td>B10</td></tr>
+<tr><th scope="row">84</th><td>145</td><td>B2</td><td>A10</td></tr>
+<tr><th scope="row">85</th><td>19</td><td>C2</td><td>B5</td></tr>
+<tr><th scope="row">86</th><td>76</td><td>B7</td><td>C2</td></tr>
+<tr><th scope="row">87</th><td>158</td><td>A10</td><td>A7</td></tr>
+<tr><th scope="row">88</th><td>76</td><td>C5</td><td>A5</td></tr>
+<tr><th scope="row">89</th><td>120</td><td>A7</td><td>B4</td></tr>
+<tr><th scope="row">90</th><td>117</td><td>A8</td><td>B3</td></tr>
+<tr><th scope="row">91</th><td>89</td><td>A9</td><td>B2</td></tr>
+<tr><th scope="row">92</th><td>47</td><td>A10</td><td>B3</td></tr>
+<tr><th scope="row">93</th><td>158</td><td>C9</td><td>B6</td></tr>
+<tr><th scope="row">94</th><td>122</td><td>C6</td><td>A1</td></tr>
+<tr><th scope="row">95</th><td>107</td><td>C11</td><td>B6</td></tr>
+<tr><th scope="row">96</th><td>129</td><td>A6</td><td>B3</td></tr>
+<tr><th scope="row">97</th><td>12</td><td>A9</td><td>B1</td></tr>
+<tr><th scope="row">98</th><td>29</td><td>A11</td><td>B3</td></tr>
+<tr><th scope="row">99</th><td>68</td><td>B9</td><td>C1</td></tr>
+<tr><th scope="row">100</th><td>74</td><td>A11</td><td>C4</td></tr>
+<tr><th scope="row">101</th><td>19</td><td>A8</td><td>C5</td></tr>
+<tr><th scope="row">102</th><td>145</td><td>A7</td><td>A1</td></tr>
+<tr><th scope="row">103</th><td>19</td><td>C11</td><td>A7</td></tr>
+<tr><th scope="row">104</th><td>74</td><td>C5</td><td>A3</td></tr>
+<tr><th scope="row">105</th><td>68</td><td>C9</td><td>B2</td></tr>
+<tr><th scope="row">106</th><td>29</td><td>B10</td><td>A1</td></tr>
+<tr><th scope="row">107</th><td>12</td><td>B11</td><td>C5</td></tr>
+<tr><th scope="row">108</th><td>28</td><td>B7</td><td>A3</td></tr>
+<tr><th scope="row">109</th><td>110</td><td>A9</td><td>B6</td></tr>
+<tr><th scope="row">110</th><td>106</td><td>B6</td><td>A3</td></tr>
+<tr><th scope="row">111</th><td>40</td><td>C9</td><td>A4</td></tr>
+<tr><th scope="row">112</th><td>37</td><td>B8</td><td>A10</td></tr>
+<tr><th scope="row">113</th><td>26</td><td>B2</td><td>A8</td></tr>
+<tr><th scope="row">114</th><td>24</td><td>C4</td><td>B11</td></tr>
+<tr><th scope="row">115</th><td>60</td><td>B1</td><td>A11</td></tr>
+<tr><th scope="row">116</th><td>9</td><td>B1</td><td>B6</td></tr>
+<tr><th scope="row">117</th><td>60</td><td>A6</td><td>C3</td></tr>
+<tr><th scope="row">118</th><td>21</td><td>B9</td><td>C8</td></tr>
+<tr><th scope="row">119</th><td>121</td><td>B4</td><td>C1</td></tr>
+<tr><th scope="row">120</th><td>63</td><td>A11</td><td>B1</td></tr>
+<tr><th scope="row">121</th><td>46</td><td>B11</td><td>C3</td></tr>
+<tr><th scope="row">122</th><td>24</td><td>A9</td><td>C7</td></tr>
+<tr><th scope="row">123</th><td>26</td><td>A5</td><td>C1</td></tr>
+<tr><th scope="row">124</th><td>30</td><td>B11</td><td>B8</td></tr>
+<tr><th scope="row">125</th><td>26</td><td>C4</td><td>A1</td></tr>
+<tr><th scope="row">126</th><td>24</td><td>C11</td><td>A8</td></tr>
+<tr><th scope="row">127</th><td>46</td><td>C4</td><td>A4</td></tr>
+<tr><th scope="row">128</th><td>155</td><td>C8</td><td>C1</td></tr>
+<tr><th scope="row">129</th><td>46</td><td>A11</td><td>B7</td></tr>
+<tr><th scope="row">130</th><td>63</td><td>B5</td><td>C5</td></tr>
+<tr><th scope="row">131</th><td>91</td><td>A7</td><td>A2</td></tr>
+<tr><th scope="row">132</th><td>63</td><td>C10</td><td>A10</td></tr>
+<tr><th scope="row">133</th><td>121</td><td>C2</td><td>A5</td></tr>
+<tr><th scope="row">134</th><td>146</td><td>B7</td><td>C3</td></tr>
+<tr><th scope="row">135</th><td>119</td><td>C9</td><td>A3</td></tr>
+<tr><th scope="row">136</th><td>23</td><td>A9</td><td>B3</td></tr>
+<tr><th scope="row">137</th><td>91</td><td>C9</td><td>C4</td></tr>
+<tr><th scope="row">138</th><td>23</td><td>B8</td><td>C3</td></tr>
+<tr><th scope="row">139</th><td>133</td><td>C9</td><td>A5</td></tr>
+<tr><th scope="row">140</th><td>38</td><td>B7</td><td>C7</td></tr>
+<tr><th scope="row">141</th><td>69</td><td>B5</td><td>C6</td></tr>
+<tr><th scope="row">142</th><td>17</td><td>B6</td><td>A3</td></tr>
+<tr><th scope="row">143</th><td>115</td><td>B9</td><td>A3</td></tr>
+<tr><th scope="row">144</th><td>85</td><td>C9</td><td>A3</td></tr>
+<tr><th scope="row">145</th><td>3</td><td>C9</td><td>A8</td></tr>
+<tr><th scope="row">146</th><td>144</td><td>B4</td><td>C8</td></tr>
+<tr><th scope="row">147</th><td>14</td><td>B4</td><td>C3</td></tr>
+<tr><th scope="row">148</th><td>155</td><td>A9</td><td>A3</td></tr>
+<tr><th scope="row">149</th><td>14</td><td>C9</td><td>A6</td></tr>
+<tr><th scope="row">150</th><td>30</td><td>A6</td><td>A5</td></tr>
+<tr><th scope="row">151</th><td>14</td><td>A7</td><td>B2</td></tr>
+<tr><th scope="row">152</th><td>144</td><td>C10</td><td>A4</td></tr>
+<tr><th scope="row">153</th><td>103</td><td>A8</td><td>C2</td></tr>
+<tr><th scope="row">154</th><td>140</td><td>B10</td><td>C2</td></tr>
+<tr><th scope="row">155</th><td>87</td><td>C10</td><td>A6</td></tr>
+<tr><th scope="row">156</th><td>100</td><td>A6</td><td>B3</td></tr>
+<tr><th scope="row">157</th><td>152</td><td>A9</td><td>B1</td></tr>
+<tr><th scope="row">158</th><td>22</td><td>C11</td><td>A7</td></tr>
+<tr><th scope="row">159</th><td>103</td><td>B5</td><td>B2</td></tr>
+<tr><th scope="row">160</th><td>22</td><td>A10</td><td>B3</td></tr>
+<tr><th scope="row">161</th><td>11</td><td>C9</td><td>B2</td></tr>
+<tr><th scope="row">162</th><td>44</td><td>C10</td><td>A2</td></tr>
+<tr><th scope="row">163</th><td>114</td><td>C10</td><td>B1</td></tr>
+<tr><th scope="row">164</th><td>78</td><td>A11</td><td>B2</td></tr>
+<tr><th scope="row">165</th><td>90</td><td>C10</td><td>C5</td></tr>
+<tr><th scope="row">166</th><td>78</td><td>B7</td><td>C4</td></tr>
+<tr><th scope="row">167</th><td>118</td><td>B8</td><td>B1</td></tr>
+<tr><th scope="row">168</th><td>78</td><td>C11</td><td>A3</td></tr>
+<tr><th scope="row">169</th><td>114</td><td>B9</td><td>C6</td></tr>
+<tr><th scope="row">170</th><td>44</td><td>A6</td><td>C8</td></tr>
+<tr><th scope="row">171</th><td>11</td><td>B4</td><td>C6</td></tr>
+<tr><th scope="row">172</th><td>22</td><td>B6</td><td>C8</td></tr>
+<tr><th scope="row">173</th><td>152</td><td>B4</td><td>C10</td></tr>
+<tr><th scope="row">174</th><td>18</td><td>A2</td><td>B4</td></tr>
+<tr><th scope="row">175</th><td>141</td><td>A8</td><td>A7</td></tr>
+<tr><th scope="row">176</th><td>18</td><td>B5</td><td>C2</td></tr>
+<tr><th scope="row">177</th><td>2</td><td>A10</td><td>B2</td></tr>
+<tr><th scope="row">178</th><td>52</td><td>A10</td><td>B9</td></tr>
+<tr><th scope="row">179</th><td>35</td><td>B3</td><td>C1</td></tr>
+<tr><th scope="row">180</th><td>143</td><td>B11</td><td>C1</td></tr>
+<tr><th scope="row">181</th><td>141</td><td>C11</td><td>C10</td></tr>
+<tr><th scope="row">182</th><td>143</td><td>C2</td><td>A3</td></tr>
+<tr><th scope="row">183</th><td>118</td><td>A9</td><td>A3</td></tr>
+<tr><th scope="row">184</th><td>143</td><td>A9</td><td>B8</td></tr>
+<tr><th scope="row">185</th><td>35</td><td>C4</td><td>A1</td></tr>
+<tr><th scope="row">186</th><td>16</td><td>B11</td><td>B5</td></tr>
+<tr><th scope="row">187</th><td>35</td><td>A7</td><td>A10</td></tr>
+<tr><th scope="row">188</th><td>16</td><td>B2</td><td>A6</td></tr>
+<tr><th scope="row">189</th><td>138</td><td>B6</td><td>A8</td></tr>
+<tr><th scope="row">190</th><td>43</td><td>A4</td><td>C11</td></tr>
+<tr><th scope="row">191</th><td>57</td><td>C1</td><td>B10</td></tr>
+<tr><th scope="row">192</th><td>52</td><td>C2</td><td>C4</td></tr>
+<tr><th scope="row">193</th><td>57</td><td>B8</td><td>A9</td></tr>
+<tr><th scope="row">194</th><td>159</td><td>C3</td><td>B11</td></tr>
+<tr><th scope="row">195</th><td>154</td><td>C1</td><td>B11</td></tr>
+<tr><th scope="row">196</th><td>13</td><td>C1</td><td>B8</td></tr>
+<tr><th scope="row">197</th><td>2</td><td>C4</td><td>A9</td></tr>
+<tr><th scope="row">198</th><td>18</td><td>C3</td><td>C9</td></tr>
+<tr><th scope="row">199</th><td>2</td><td>A3</td><td>C11</td></tr>
+<tr><th scope="row">200</th><td>13</td><td>B1</td><td>A7</td></tr>
+<tr><th scope="row">201</th><td>96</td><td>C5</td><td>C11</td></tr>
+<tr><th scope="row">202</th><td>13</td><td>A1</td><td>C7</td></tr>
+<tr><th scope="row">203</th><td>154</td><td>B5</td><td>C3</td></tr>
+<tr><th scope="row">204</th><td>159</td><td>B9</td><td>B3</td></tr>
+<tr><th scope="row">205</th><td>154</td><td>C9</td><td>A9</td></tr>
+<tr><th scope="row">206</th><td>51</td><td>A3</td><td>C3</td></tr>
+<tr><th scope="row">207</th><td>92</td><td>C9</td><td>A9</td></tr>
+<tr><th scope="row">208</th><td>48</td><td>A3</td><td>C11</td></tr>
+<tr><th scope="row">209</th><td>151</td><td>A1</td><td>A5</td></tr>
+<tr><th scope="row">210</th><td>48</td><td>C7</td><td>C6</td></tr>
+<tr><th scope="row">211</th><td>151</td><td>A6</td><td>B10</td></tr>
+<tr><th scope="row">212</th><td>84</td><td>C2</td><td>A2</td></tr>
+<tr><th scope="row">213</th><td>25</td><td>A10</td><td>B3</td></tr>
+<tr><th scope="row">214</th><td>125</td><td>A9</td><td>B5</td></tr>
+<tr><th scope="row">215</th><td>113</td><td>C7</td><td>A5</td></tr>
+<tr><th scope="row">216</th><td>48</td><td>B7</td><td>B4</td></tr>
+<tr><th scope="row">217</th><td>113</td><td>A8</td><td>B5</td></tr>
+<tr><th scope="row">218</th><td>70</td><td>A7</td><td>B3</td></tr>
+<tr><th scope="row">219</th><td>61</td><td>A9</td><td>B2</td></tr>
+<tr><th scope="row">220</th><td>51</td><td>B10</td><td>B8</td></tr>
+<tr><th scope="row">221</th><td>61</td><td>B4</td><td>A3</td></tr>
+<tr><th scope="row">222</th><td>70</td><td>B9</td><td>A1</td></tr>
+<tr><th scope="row">223</th><td>113</td><td>B11</td><td>C3</td></tr>
+<tr><th scope="row">224</th><td>125</td><td>B9</td><td>C10</td></tr>
+<tr><th scope="row">225</th><td>157</td><td>A2</td><td>A1</td></tr>
+<tr><th scope="row">226</th><td>125</td><td>C11</td><td>A3</td></tr>
+<tr><th scope="row">227</th><td>25</td><td>B9</td><td>A7</td></tr>
+<tr><th scope="row">228</th><td>84</td><td>A5</td><td>A11</td></tr>
+<tr><th scope="row">229</th><td>25</td><td>A1</td><td>C2</td></tr>
+<tr><th scope="row">230</th><td>7</td><td>B10</td><td>C3</td></tr>
+<tr><th scope="row">231</th><td>94</td><td>B9</td><td>C1</td></tr>
+<tr><th scope="row">232</th><td>42</td><td>A11</td><td>C2</td></tr>
+<tr><th scope="row">233</th><td>67</td><td>A10</td><td>C8</td></tr>
+<tr><th scope="row">234</th><td>139</td><td>C4</td><td>B9</td></tr>
+<tr><th scope="row">235</th><td>58</td><td>B3</td><td>A6</td></tr>
+<tr><th scope="row">236</th><td>102</td><td>A6</td><td>B8</td></tr>
+<tr><th scope="row">237</th><td>45</td><td>A4</td><td>A3</td></tr>
+<tr><th scope="row">238</th><td>102</td><td>B9</td><td>C7</td></tr>
+<tr><th scope="row">239</th><td>94</td><td>A5</td><td>B5</td></tr>
+<tr><th scope="row">240</th><td>7</td><td>C7</td><td>A10</td></tr>
+<tr><th scope="row">241</th><td>66</td><td>A2</td><td>B5</td></tr>
+<tr><th scope="row">242</th><td>108</td><td>B7</td><td>A8</td></tr>
+<tr><th scope="row">243</th><td>111</td><td>A4</td><td>C4</td></tr>
+<tr><th scope="row">244</th><td>79</td><td>A8</td><td>B11</td></tr>
+<tr><th scope="row">245</th><td>32</td><td>A1</td><td>A3</td></tr>
+<tr><th scope="row">246</th><td>79</td><td>B9</td><td>B3</td></tr>
+<tr><th scope="row">247</th><td>32</td><td>A9</td><td>C5</td></tr>
+<tr><th scope="row">248</th><td>64</td><td>B7</td><td>A5</td></tr>
+<tr><th scope="row">249</th><td>92</td><td>B7</td><td>C3</td></tr>
+<tr><th scope="row">250</th><td>51</td><td>C9</td><td>C10</td></tr>
+<tr><th scope="row">251</th><td>92</td><td>C2</td><td>B11</td></tr>
+<tr><th scope="row">252</th><td>64</td><td>A1</td><td>C3</td></tr>
+<tr><th scope="row">253</th><td>96</td><td>A9</td><td>B11</td></tr>
+<tr><th scope="row">254</th><td>100</td><td>C1</td><td>A2</td></tr>
+<tr><th scope="row">255</th><td>87</td><td>A10</td><td>B7</td></tr>
+<tr><th scope="row">256</th><td>31</td><td>C5</td><td>A4</td></tr>
+<tr><th scope="row">257</th><td>32</td><td>B8</td><td>B6</td></tr>
+<tr><th scope="row">258</th><td>31</td><td>A6</td><td>C2</td></tr>
+<tr><th scope="row">259</th><td>87</td><td>B10</td><td>C9</td></tr>
+<tr><th scope="row">260</th><td>140</td><td>C3</td><td>A5</td></tr>
+<tr><th scope="row">261</th><td>3</td><td>B7</td><td>C6</td></tr>
+<tr><th scope="row">262</th><td>85</td><td>A6</td><td>B3</td></tr>
+<tr><th scope="row">263</th><td>104</td><td>A9</td><td>C6</td></tr>
+<tr><th scope="row">264</th><td>5</td><td>B6</td><td>B1</td></tr>
+<tr><th scope="row">265</th><td>104</td><td>C11</td><td>A5</td></tr>
+<tr><th scope="row">266</th><td>85</td><td>B7</td><td>C4</td></tr>
+<tr><th scope="row">267</th><td>115</td><td>A8</td><td>B2</td></tr>
+<tr><th scope="row">268</th><td>17</td><td>A10</td><td>B3</td></tr>
+<tr><th scope="row">269</th><td>69</td><td>C9</td><td>A5</td></tr>
+<tr><th scope="row">270</th><td>5</td><td>A7</td><td>C1</td></tr>
+<tr><th scope="row">271</th><td>111</td><td>B11</td><td>A11</td></tr>
+<tr><th scope="row">272</th><td>108</td><td>A1</td><td>C11</td></tr>
+<tr><th scope="row">273</th><td>45</td><td>C1</td><td>C6</td></tr>
+<tr><th scope="row">274</th><td>108</td><td>C6</td><td>C5</td></tr>
+<tr><th scope="row">275</th><td>45</td><td>C7</td><td>B2</td></tr>
+<tr><th scope="row">276</th><td>38</td><td>A10</td><td>B6</td></tr>
+<tr><th scope="row">277</th><td>133</td><td>A6</td><td>B6</td></tr>
+<tr><th scope="row">278</th><td>147</td><td>C6</td><td>A8</td></tr>
+<tr><th scope="row">279</th><td>58</td><td>C4</td><td>B7</td></tr>
+<tr><th scope="row">280</th><td>139</td><td>B5</td><td>A5</td></tr>
+<tr><th scope="row">281</th><td>1</td><td>B7</td><td>A7</td></tr>
+<tr><th scope="row">282</th><td>135</td><td>A5</td><td>C11</td></tr>
+<tr><th scope="row">283</th><td>55</td><td>A1</td><td>C2</td></tr>
+<tr><th scope="row">284</th><td>147</td><td>B10</td><td>C2</td></tr>
+<tr><th scope="row">285</th><td>133</td><td>B10</td><td>C7</td></tr>
+<tr><th scope="row">286</th><td>23</td><td>C5</td><td>A7</td></tr>
+<tr><th scope="row">287</th><td>119</td><td>A5</td><td>B4</td></tr>
+<tr><th scope="row">288</th><td>149</td><td>C8</td><td>A7</td></tr>
+<tr><th scope="row">289</th><td>55</td><td>B5</td><td>A2</td></tr>
+<tr><th scope="row">290</th><td>135</td><td>C10</td><td>B9</td></tr>
+<tr><th scope="row">291</th><td>8</td><td>B3</td><td>A11</td></tr>
+<tr><th scope="row">292</th><td>56</td><td>C1</td><td>B7</td></tr>
+<tr><th scope="row">293</th><td>153</td><td>C5</td><td>B7</td></tr>
+<tr><th scope="row">294</th><td>149</td><td>B5</td><td>C7</td></tr>
+<tr><th scope="row">295</th><td>119</td><td>B5</td><td>C8</td></tr>
+<tr><th scope="row">296</th><td>146</td><td>C4</td><td>A1</td></tr>
+<tr><th scope="row">297</th><td>33</td><td>A11</td><td>B9</td></tr>
+<tr><th scope="row">298</th><td>153</td><td>A3</td><td>C7</td></tr>
+<tr><th scope="row">299</th><td>56</td><td>B5</td><td>A8</td></tr>
+<tr><th scope="row">300</th><td>77</td><td>B4</td><td>A9</td></tr>
+<tr><th scope="row">301</th><td>150</td><td>A3</td><td>C3</td></tr>
+<tr><th scope="row">302</th><td>136</td><td>C9</td><td>B6</td></tr>
+<tr><th scope="row">303</th><td>33</td><td>C6</td><td>C9</td></tr>
+<tr><th scope="row">304</th><td>136</td><td>B3</td><td>A6</td></tr>
+<tr><th scope="row">305</th><td>109</td><td>B6</td><td>A7</td></tr>
+<tr><th scope="row">306</th><td>21</td><td>A5</td><td>A8</td></tr>
+<tr><th scope="row">307</th><td>109</td><td>A4</td><td>C1</td></tr>
+<tr><th scope="row">308</th><td>53</td><td>B11</td><td>A10</td></tr>
+<tr><th scope="row">309</th><td>81</td><td>A2</td><td>C10</td></tr>
+<tr><th scope="row">310</th><td>9</td><td>C2</td><td>A1</td></tr>
+<tr><th scope="row">311</th><td>40</td><td>B11</td><td>C3</td></tr>
+<tr><th scope="row">312</th><td>106</td><td>A9</td><td>B4</td></tr>
+<tr><th scope="row">313</th><td>110</td><td>B8</td><td>C5</td></tr>
+<tr><th scope="row">314</th><td>142</td><td>A7</td><td>B2</td></tr>
+<tr><th scope="row">315</th><td>81</td><td>B10</td><td>B2</td></tr>
+<tr><th scope="row">316</th><td>142</td><td>B10</td><td>C7</td></tr>
+<tr><th scope="row">317</th><td>130</td><td>A5</td><td>B3</td></tr>
+<tr><th scope="row">318</th><td>116</td><td>C9</td><td>A3</td></tr>
+<tr><th scope="row">319</th><td>128</td><td>A9</td><td>B1</td></tr>
+<tr><th scope="row">320</th><td>53</td><td>C11</td><td>C5</td></tr>
+<tr><th scope="row">321</th><td>128</td><td>B7</td><td>A6</td></tr>
+<tr><th scope="row">322</th><td>116</td><td>A6</td><td>C8</td></tr>
+<tr><th scope="row">323</th><td>130</td><td>B4</td><td>C1</td></tr>
+<tr><th scope="row">324</th><td>129</td><td>C11</td><td>B11</td></tr>
+<tr><th scope="row">325</th><td>12</td><td>A1</td><td>A3</td></tr>
+<tr><th scope="row">326</th><td>129</td><td>B9</td><td>A3</td></tr>
+<tr><th scope="row">327</th><td>107</td><td>B9</td><td>C2</td></tr>
+<tr><th scope="row">328</th><td>122</td><td>A10</td><td>C1</td></tr>
+<tr><th scope="row">329</th><td>158</td><td>B11</td><td>C7</td></tr>
+<tr><th scope="row">330</th><td>47</td><td>B5</td><td>A6</td></tr>
+<tr><th scope="row">331</th><td>89</td><td>B6</td><td>C10</td></tr>
+<tr><th scope="row">332</th><td>86</td><td>A2</td><td>C4</td></tr>
+<tr><th scope="row">333</th><td>134</td><td>A8</td><td>A9</td></tr>
+<tr><th scope="row">334</th><td>86</td><td>C3</td><td>B2</td></tr>
+<tr><th scope="row">335</th><td>93</td><td>A10</td><td>C11</td></tr>
+<tr><th scope="row">336</th><td>124</td><td>C1</td><td>B11</td></tr>
+<tr><th scope="row">337</th><td>99</td><td>A1</td><td>A9</td></tr>
+<tr><th scope="row">338</th><td>124</td><td>B3</td><td>A4</td></tr>
+<tr><th scope="row">339</th><td>97</td><td>A8</td><td>C1</td></tr>
+<tr><th scope="row">340</th><td>116</td><td>B11</td><td>A11</td></tr>
+<tr><th scope="row">341</th><td>128</td><td>A1</td><td>C5</td></tr>
+<tr><th scope="row">342</th><td>105</td><td>B7</td><td>C11</td></tr>
+<tr><th scope="row">343</th><td>150</td><td>B1</td><td>A11</td></tr>
+<tr><th scope="row">344</th><td>77</td><td>A1</td><td>C11</td></tr>
+<tr><th scope="row">345</th><td>36</td><td>B1</td><td>A2</td></tr>
+<tr><th scope="row">346</th><td>34</td><td>C10</td><td>B9</td></tr>
+<tr><th scope="row">347</th><td>99</td><td>C3</td><td>C9</td></tr>
+<tr><th scope="row">348</th><td>34</td><td>B3</td><td>A3</td></tr>
+<tr><th scope="row">349</th><td>134</td><td>B9</td><td>C11</td></tr>
+<tr><th scope="row">350</th><td>137</td><td>C1</td><td>A1</td></tr>
+<tr><th scope="row">351</th><td>160</td><td>C11</td><td>A2</td></tr>
+<tr><th scope="row">352</th><td>6</td><td>B10</td><td>C8</td></tr>
+<tr><th scope="row">353</th><td>36</td><td>C4</td><td>B2</td></tr>
+<tr><th scope="row">354</th><td>77</td><td>C10</td><td>B7</td></tr>
+<tr><th scope="row">355</th><td>56</td><td>A5</td><td>C9</td></tr>
+<tr><th scope="row">356</th><td>8</td><td>A3</td><td>C11</td></tr>
+<tr><th scope="row">357</th><td>27</td><td>B1</td><td>A10</td></tr>
+<tr><th scope="row">358</th><td>6</td><td>A2</td><td>B4</td></tr>
+<tr><th scope="row">359</th><td>160</td><td>A8</td><td>B1</td></tr>
+<tr><th scope="row">360</th><td>49</td><td>A11</td><td>B10</td></tr>
+<tr><th scope="row">361</th><td>132</td><td>A2</td><td>B3</td></tr>
+<tr><th scope="row">362</th><td>148</td><td>C9</td><td>A9</td></tr>
+<tr><th scope="row">363</th><td>27</td><td>C3</td><td>B3</td></tr>
+<tr><th scope="row">364</th><td>8</td><td>C9</td><td>B8</td></tr>
+<tr><th scope="row">365</th><td>135</td><td>B4</td><td>A9</td></tr></tbody>
+    </table>
+  </details>
+</div>
 <p>P.S. In another twist, Jaap added that &quot;today I was contacted by another person who has been actively searching for a gold solution, and they also found one&quot;. (If you are that other person, let me know and I can update this page).</p>
 </section>
 <section class="chapter" id="formal-verification"><h2>Formal verification</h2>
@@ -218,7 +673,7 @@
           <footer>
             <small>Rob Gardiner</small>
             <small class="privacy">I use no tracking, cookies or analytics on this site.</small>
-            <a href="#top">Back to top <svg class="icon"><use href="#down"/></svg></a>
+            <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           </footer>
         </div>
       </div>

@@ -11,3 +11,26 @@
     <a href="assets/solution.png" download="Diamond-Dilemma-Gold.png">Download PNG</a>
   </figcaption>
 </figure>
+<div id="solution-text" tabindex="-1">
+  <details>
+    <summary>Piece positions and orientations</summary>
+    <p>Hold the diamond with a point at the top. U0 is the upper face with piece 119 at its tip. L0 is directly below it. The next pair of faces to the right is U1 and L1, and so on.</p>
+    <p>Look directly at each face. Count the rows from the middle of the diamond towards the tip. Read each row from left to right. The first piece in each row points towards the tip. Alternate the direction of the pieces along the row.</p>
+    <p>With a piece’s number upright, A is the bottom edge, B the left edge and C the right edge. The letter after each number tells you which edge to place horizontally.</p>
+    <table>
+      <caption>All 160 pieces</caption>
+      <thead><tr><th scope="col">Face</th><th scope="col">Row</th><th scope="col">Pieces from left to right</th></tr></thead>
+      <tbody><!-- POSITIONS --></tbody>
+    </table>
+  </details>
+  <details>
+    <summary>Follow the 365 gold segments</summary>
+    <p>Start on piece 1 at A3. With the number upright, start at the bottom right corner and follow the edges clockwise. A is the bottom edge, B the left and C the right. Count the eleven positions on each edge from 1 to 11 in that direction.</p>
+    <p>Follow the gold line from entry to exit. The next row starts across the join on the neighbouring piece. Step 365 returns to A3 on piece 1.</p>
+    <table>
+      <caption>The complete gold loop</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">Piece</th><th scope="col">Entry</th><th scope="col">Exit</th></tr></thead>
+      <tbody><!-- LOOP --></tbody>
+    </table>
+  </details>
+</div>

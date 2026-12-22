@@ -1,0 +1,24 @@
+{
+  "reported_utc": "2026-12-22T02:29:18.004+00:00",
+  "mode": "gold",
+  "requested_scope": "all",
+  "catalogue_sha256": "931d993b6df11c43f8101084d05983cb934c28fd9393ace8e570356eb1f47b91",
+  "job_prefix": [
+    80,
+    792,
+    227,
+    542,
+    374,
+    708,
+    723,
+    888
+  ],
+  "decisions": 22,
+  "placed_before_last": 66,
+  "circuits": [
+    [
+      365,
+      160
+    ]
+  ]
+}

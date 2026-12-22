@@ -18,7 +18,11 @@
     image.addEventListener("load", loaded, {once: true});
     if (image.complete) loaded();
   }
-  if (diagram) linkFullSize(diagram);
+  if (diagram) {
+    linkFullSize(diagram);
+    // A reader may print from the top before scrolling to the lazy image.
+    addEventListener("beforeprint", () => { diagram.querySelector("img").loading = "eager"; });
+  }
   function showDiagram() {
     if (!diagram || viewer.classList.contains("ready") || fallback.querySelector("picture")) return;
     const copy = diagram.cloneNode(true);
@@ -28,7 +32,7 @@
   showDiagram();
   document.getElementById("surface").addEventListener("contextlost", showDiagram);
 
-  const contents = [...document.querySelectorAll("aside ol a")];
+  const contents = [...document.querySelectorAll(".contents ol a")];
   const sections = contents.map(a => document.getElementById(a.hash.slice(1)));
   function indicate(links, active) {
     for (const a of links) {
