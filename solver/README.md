@@ -131,9 +131,17 @@ One test supplies an incorrect fingerprint. Expect one `prefix mismatch` message
 
 ## Recorded searches
 
+All three searches produced identical placements and orientations for all 160 pieces.
+
+| Search | Decisions to reach the arrangement |
+|---|---:|
+| Original discovery, 14 December 2026 | 24 |
+| Schedule80, 14 December 2026 | 21 |
+| Publication solver, corrected transcription | 22 |
+
 ### Corrected catalogue
 
-I ran the solver with the corrected catalogue to check the code before publication. It reproduced the [arrangement I found on 14 December 2026](../discovery/). All 160 positions and orientations matched.
+I ran the solver with the corrected catalogue to check the code before publication. It reproduced the [arrangement I found on 14 December 2026](../discovery/).
 
 The solver searched all 48 openings from scratch in 7 h 32 min 34 s. It used 48 workers on a 32-core AMD Ryzen Threadripper 3970X.
 

@@ -17,6 +17,11 @@ The original transcription gave two loops. This explains why both searches recor
 
 On **21 December 2026**, Jaap Scherphuis confirmed an error in his drawing of piece 52. His correction joined all 365 gold segments into a single loop. **I did not have to move or rotate a single piece.**
 
+| Drawing of piece 52 | Connections | Result on this board |
+|---|---|---|
+| [Original transcription](../verification/source/data/catalogue160.txt) | A10–C4 and B9–C2 | Two loops of 351 and 14 segments |
+| [Corrected transcription](../solution/gold.txt) | A10–B9 and C2–C4 | One loop of 365 segments through all 160 pieces |
+
 ## Recover the recorded arrangement
 
 Run all commands from the repository root. Use Python 3.10 or later.

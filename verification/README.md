@@ -11,8 +11,6 @@ We used Lean 4 to establish two results.
 - **The original transcription has no single-loop solution.**
 - **The published arrangement solves the corrected puzzle.**
 
-The [original verifier README](source/README.md) predates the full run. We preserved it unchanged. Use the instructions on this page to repeat the checks.
-
 ## Full verification of the original transcription
 
 On **19 December 2026**, we verified all 48 openings using the original search records.
@@ -111,7 +109,7 @@ Use the Lean modules built by the example above.
 
 ## Reproduce selected batches
 
-The [original verifier](source/) refers to seven volumes of search records (about 6.1 GiB). We omitted these volumes from the repository. [replay.py](replay.py) uses the [CPU solver](../solver/) and recorded starting paths to reconstruct the decisions.
+We omitted the seven volumes of search records (about 6.1 GiB) from the repository. [replay.py](replay.py) uses the [CPU solver](../solver/) and recorded starting paths to reconstruct the decisions.
 
 Run `prepare.py` first if you have not already done so. You also need a C compiler available as `cc`.
 
@@ -135,7 +133,9 @@ We tested reconstruction on these five batches. The full verification on 19 Dece
 
 ## Reproduce the full verification
 
-Allow at least 10 GiB of free disk space. The driver checks one batch at a time and deletes its temporary files. It writes hundreds of GiB in total. Allow extra time to reconstruct the decisions. The original run used the saved records.
+If you have not already done so, restore the verifier as described in [Check one complete search job](#check-one-complete-search-job).
+
+Allow at least 10 GiB of free disk space. The driver checks one batch at a time and deletes its temporary files. It writes hundreds of GiB in total. Allow extra time to reconstruct the decisions.
 
 ```sh
 python3 -IBu verification/replay.py --source build/historical --work build/full \
