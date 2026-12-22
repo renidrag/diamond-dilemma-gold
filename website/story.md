@@ -145,8 +145,6 @@ This demonstrates the profound arms race of AI usage in the world of security. I
 
 Please ensure you treat cloud compute, even when tagged as very secure, as potentially vulnerable.
 
-I can be contacted at cashew.neo9w at icloud dot com
-
 ## Code and data
 
 
